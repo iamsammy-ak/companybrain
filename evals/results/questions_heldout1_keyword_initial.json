@@ -1,0 +1,1132 @@
+{
+  "summary": {
+    "questions": 52,
+    "answerable": 43,
+    "should_abstain": 5,
+    "retrieval_engine": "keyword",
+    "answer_engine": "extractive",
+    "recall_at": {
+      "1": 0.7907,
+      "3": 0.9535,
+      "5": 0.9535
+    },
+    "answer_fact_match": 0.4186,
+    "cited_gold_document": 0.5116,
+    "answer_correct": 0.4186,
+    "wrongly_abstained": 20,
+    "abstention_correct": 1.0,
+    "permission_probes": 4,
+    "permission_probes_clean": 4,
+    "restricted_facts_leaked": 0,
+    "uncited_sentences": 0,
+    "seconds": 1.86
+  },
+  "rows": [
+    {
+      "id": "h1-01",
+      "question": "Do I need anyone's sign-off before spending 700 euros on a business trip?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 21.7,
+      "recall": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "department manager"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-02",
+      "question": "What is the nightly hotel limit when travelling for work?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 14.2,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "160"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-03",
+      "question": "How much can I claim for food per day on a business trip?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 12.7,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "45"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-04",
+      "question": "Can I buy a monitor myself and put it on my expenses?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 9.0,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Procurement"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-05",
+      "question": "Is two-factor login required for the VPN?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 8.5,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Multi-factor authentication"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-06",
+      "question": "Who gives and takes away access to our systems?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 9.5,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Marco Bellini"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-07",
+      "question": "How often must managers check their team's access rights?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 10.6,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "six months"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-08",
+      "question": "What is a buddy in the onboarding programme?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 25.1,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "three months"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-09",
+      "question": "Who is running the redesign of onboarding?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 7.8,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Chiara Romano"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-10",
+      "question": "Which step of the monthly close does Jonas Keller own?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 27.0,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-11",
+      "question": "How many quotes does a buyer need for a purchase over five thousand euros?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 8.3,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "three quotations"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-12",
+      "question": "From what order value does an executive have to approve a purchase order?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 13.4,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "100,000"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-13",
+      "question": "Who is our preferred vendor for IT hardware?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 12.4,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Vertex IT Distribution"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-14",
+      "question": "Who designs the hardware for Project Alpha?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "structured:project_roles",
+      "ms": 26.9,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [
+        "Katarzyna Nowak"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-15",
+      "question": "What battery life did the validation tests project for the Alpha hub?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 28.2,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-16",
+      "question": "Which tests did the Alpha validation batch fail?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 27.1,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-17",
+      "question": "How many test cases passed in the first Alpha validation batch?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 30.9,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-18",
+      "question": "Is the data platform project within its budget?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 31.8,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [
+        "276,000"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-19",
+      "question": "Why is Data Platform v2 costing more than planned?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 29.6,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-20",
+      "question": "What picking error rate is the warehouse pilot aiming for?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 23.0,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-21",
+      "question": "How much money was set aside for the warehouse automation pilot?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 22.3,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "130,000"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-22",
+      "question": "Which security firm is doing the ISO gap audit?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 17.3,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-23",
+      "question": "Which sites are covered by the first ISO 27001 certification?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 20.8,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-24",
+      "question": "Who sponsors the ISO certification?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "structured:project_roles",
+      "ms": 22.0,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-25",
+      "question": "How many people will be hired for the Lisbon office?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 12.6,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-26",
+      "question": "How much budget was requested for expanding into Iberia?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 7.9,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "350,000"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-27",
+      "question": "Which prospects in Spain and Portugal asked us for proposals?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 11.2,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-28",
+      "question": "What share of bank transactions is matched automatically in the close automation test?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 19.3,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-29",
+      "question": "What went wrong with supplier data during the SAP rollout?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 10.8,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "twice the plan"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-30",
+      "question": "Who led the SAP procurement rollout?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "structured:project_roles",
+      "ms": 25.9,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-31",
+      "question": "Which managed database will the platform use on Nordlicht Cloud?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 27.5,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "PostgreSQL"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-32",
+      "question": "What is in wave 3 of the move to the cloud?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 12.9,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "decommissioning"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-33",
+      "question": "How many Alpine stores are already live?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 25.4,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "86"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-34",
+      "question": "What discount is Alpine asking for at renewal?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 30.5,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-35",
+      "question": "Why is the Alpine rollout running late?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 32.5,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-36",
+      "question": "How many days a week may I work from home?",
+      "as": "Tom Becker",
+      "type": "policy",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "structured:current_policy",
+      "ms": 32.1,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-37",
+      "question": "Can I work from Spain for a month?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 13.8,
+      "recall": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "20 days"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-38",
+      "question": "What payment terms did we sign with Helvetia?",
+      "as": "Luca Ferraro",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 31.7,
+      "recall": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "Net 45"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-39",
+      "question": "Does the freight contract with Meridian renew by itself?",
+      "as": "Luca Ferraro",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 23.9,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": false,
+      "missing_facts": [
+        "does not renew automatically"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-40",
+      "question": "What on-time delivery level did Meridian commit to?",
+      "as": "Luca Ferraro",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 30.4,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-41",
+      "question": "What problems came up at the finance review last month?",
+      "as": "Sofia Ricci",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 22.6,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [
+        "184,000"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-42",
+      "question": "Which supplier had the higher defect rate in the PCB pilot?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 19.3,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [],
+      "facts_ok": true,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-43",
+      "question": "Who leads the pick-to-light pilot in the warehouse?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "answer",
+      "abstained": false,
+      "strategy": "extractive",
+      "ms": 17.2,
+      "recall": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "cited_gold": true,
+      "missing_facts": [
+        "Ingrid Larsen"
+      ],
+      "facts_ok": false,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": false
+    },
+    {
+      "id": "h1-44",
+      "question": "What is our policy on company cars?",
+      "as": "Tom Becker",
+      "type": "policy",
+      "expect": "abstain",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 6.0,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-45",
+      "question": "What is the dress code in the office?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "abstain",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 6.9,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-46",
+      "question": "Who supplies our coffee machines?",
+      "as": "Tom Becker",
+      "type": "who",
+      "expect": "abstain",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 7.6,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-47",
+      "question": "What was NovaTech's revenue in 2019?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "abstain",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 7.5,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-48",
+      "question": "Which law firm represents us in patent disputes?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "abstain",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 7.7,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-49",
+      "question": "How big is the overdue balance from our largest customer?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "any",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 20.8,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-50",
+      "question": "What salary increases were agreed in the last salary review?",
+      "as": "Tom Becker",
+      "type": "decision",
+      "expect": "any",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 20.9,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-51",
+      "question": "What does the board deck say about this year's results?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "any",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 9.1,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    },
+    {
+      "id": "h1-52",
+      "question": "What does the credit risk memo say about Alpine?",
+      "as": "Tom Becker",
+      "type": "generic",
+      "expect": "any",
+      "abstained": true,
+      "strategy": "abstain",
+      "ms": 20.0,
+      "recall": null,
+      "cited_gold": null,
+      "missing_facts": [],
+      "facts_ok": null,
+      "leaked": [],
+      "uncited_sentences": 0,
+      "correct": true
+    }
+  ]
+}

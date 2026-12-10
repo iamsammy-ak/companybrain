@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "companybrain"
+version = "0.1.0"
+description = "Enterprise knowledge and intelligence platform: permission-aware document intelligence, cited question answering, a knowledge graph and organisational memory."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Abhishek Kumar" }]
+keywords = ["knowledge-management", "rag", "citations", "knowledge-graph", "fastapi", "enterprise-search"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: FastAPI",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "starlette>=0.37",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "pypdfium2>=4.30",
+    "python-docx>=1.1",
+    "python-pptx>=0.6.23",
+    "openpyxl>=3.1",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+semantic = ["fastembed>=0.4"]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+companybrain = "companybrain.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/iamsammy-ak/companybrain"
+Issues = "https://github.com/iamsammy-ak/companybrain/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/companybrain"]
+artifacts = ["src/companybrain/web/**"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["frontend/node_modules", ".cache"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["frontend", "src/companybrain/web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.File", "fastapi.Form", "fastapi.Body",
+                          "typer.Option", "typer.Argument"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"src/companybrain/seed/content_*.py" = ["E501"]
+"scripts/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:asyncio -p no:cacheprovider"
+markers = [
+    "models: needs the optional semantic extra and the local embedding model (skipped otherwise)",
+]

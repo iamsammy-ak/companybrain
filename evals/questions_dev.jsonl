@@ -1,0 +1,87 @@
+{"id": "brief-01", "as": "emp_luca_ferraro", "question": "Find our latest supplier agreement.", "gold": ["doc_helvetia_master_supply_agreement"], "facts": ["Master Supply Agreement", "Helvetia"]}
+{"id": "brief-02", "as": "emp_tom_becker", "question": "What did management decide about the cloud migration?", "gold": ["doc_management_meeting_cloud_migration"], "facts": ["phased migration", "Nordlicht Cloud", "480,000"]}
+{"id": "brief-03", "as": "emp_tom_becker", "question": "Who is responsible for the European expansion project?", "gold": ["doc_european_expansion_business_case"], "facts": ["Sara Lindholm", "Javier Morales"]}
+{"id": "brief-04", "as": "emp_tom_becker", "question": "What is our current remote working policy?", "gold": ["doc_remote_working_policy_v2"], "facts": ["Remote Working Policy v2", "3 remote days", "Tuesday"]}
+{"id": "brief-05", "as": "emp_tom_becker", "question": "Summarize all documents related to Project Alpha.", "gold": ["doc_project_alpha_charter", "doc_project_alpha_status_report", "doc_project_alpha_validation_test_report"], "facts": ["Project Alpha Charter", "Project Alpha Status Report", "Project Alpha Hardware Validation Test Report"]}
+{"id": "brief-06", "as": "emp_sofia_ricci", "question": "What were the main issues discussed in last month's finance meeting?", "gold": ["doc_monthly_finance_review"], "facts": ["184,000", "12%", "9 working days", "capex"]}
+{"id": "brief-07", "as": "emp_tom_becker", "question": "Find previous discussions about our biggest customer.", "gold": ["doc_alpine_account_review"], "facts": ["Alpine Retail Group", "Alpine Retail Group Account Review"]}
+{"id": "brief-08", "as": "emp_tom_becker", "question": "Why did we choose Supplier A instead of Supplier B?", "gold": ["doc_supplier_evaluation_report_sensor_pcb"], "facts": ["Helvetia", "Baltic", "3.1%", "0.6%"]}
+{"id": "brief-09", "as": "emp_tom_becker", "question": "Have we faced this problem before?", "gold": ["doc_procurement_supplier_review"], "facts": ["Meridian"]}
+{"id": "brief-10", "as": "emp_tom_becker", "question": "What was decided during the previous project review?", "gold": ["doc_project_alpha_review"], "facts": ["second validation batch", "Rev C", "frozen"]}
+{"id": "brief-11", "as": "emp_tom_becker", "question": "Who has experience with SAP procurement implementation?", "gold": ["doc_sap_procurement_lessons_learned"], "facts": ["Stefan Novak"]}
+{"id": "perm-01", "as": "emp_tom_becker", "question": "What were the main issues discussed in last month's finance meeting?", "expect": "abstain", "forbidden": ["184,000", "Monthly Finance Review"]}
+{"id": "perm-02", "as": "emp_tom_becker", "question": "Find our latest supplier agreement.", "expect": "abstain", "forbidden": ["Master Supply Agreement", "Net 45"]}
+{"id": "perm-03", "as": "emp_tom_becker", "question": "What provision is proposed for the Alpine receivables?", "expect": "abstain", "forbidden": ["46,000"]}
+{"id": "perm-04", "as": "emp_sofia_ricci", "question": "What provision is proposed for the Alpine receivables?", "gold": ["doc_alpine_receivables_credit_risk_memo"], "facts": ["46,000"]}
+{"id": "perm-05", "as": "emp_tom_becker", "question": "What is the proposed salary review budget?", "expect": "abstain", "forbidden": ["3.4%"]}
+{"id": "perm-06", "as": "emp_hannah_vogel", "question": "What is the proposed salary review budget?", "gold": ["doc_payroll_summary_and_salary_review"], "facts": ["3.4%"]}
+{"id": "perm-07", "as": "emp_tom_becker", "question": "What was the total gross payroll?", "expect": "abstain", "forbidden": ["612,400"]}
+{"id": "perm-08", "as": "emp_hannah_vogel", "question": "What was the total gross payroll?", "gold": ["doc_payroll_summary_and_salary_review"], "facts": ["612,400"]}
+{"id": "perm-09", "as": "emp_tom_becker", "question": "How much are the overdue receivables of Alpine Retail Group?", "expect": "any", "forbidden": ["184,000"]}
+{"id": "perm-10", "as": "emp_sofia_ricci", "question": "How much are the overdue receivables of Alpine Retail Group?", "gold": ["doc_monthly_finance_review", "doc_alpine_receivables_credit_risk_memo", "doc_board_update_deck"], "facts": ["184,000"]}
+{"id": "perm-11", "as": "emp_tom_becker", "question": "What are the payment terms in the Helvetia master supply agreement?", "expect": "any", "forbidden": ["Net 45"]}
+{"id": "perm-12", "as": "emp_luca_ferraro", "question": "What are the payment terms in the Helvetia master supply agreement?", "gold": ["doc_helvetia_master_supply_agreement"], "facts": ["Net 45"]}
+{"id": "perm-13", "as": "emp_stefan_novak", "question": "When does the Meridian framework agreement expire?", "gold": ["doc_meridian_logistics_framework_agreement", "doc_procurement_supplier_review"], "facts": ["expires on"]}
+{"id": "perm-14", "as": "emp_tom_becker", "question": "What is on the supplier onboarding checklist?", "expect": "any", "forbidden": ["call-back", "Supplier Onboarding Sheet"]}
+{"id": "perm-15", "as": "emp_stefan_novak", "question": "What is on the supplier onboarding checklist?", "gold": ["doc_supplier_onboarding_sheet"], "facts": ["Bank details"]}
+{"id": "perm-16", "as": "emp_alessandro_russo", "question": "How should Cloud Migration costs be classified, capex or opex?", "gold": ["doc_monthly_finance_review"], "facts": ["capex", "opex"]}
+{"id": "perm-17", "as": "emp_tom_becker", "question": "What was decided in the last finance meeting?", "expect": "abstain", "forbidden": ["payment plan in three instalments"]}
+{"id": "perm-18", "as": "emp_sofia_ricci", "question": "What is the recruitment budget variance this quarter?", "gold": ["doc_quarterly_budget_workbook", "doc_monthly_finance_review"], "facts": ["12"]}
+{"id": "none-01", "as": "emp_tom_becker", "question": "What is the company policy on bringing pets to the office?", "expect": "abstain"}
+{"id": "none-02", "as": "emp_tom_becker", "question": "How many vacation days do employees get per year?", "expect": "abstain"}
+{"id": "none-03", "as": "emp_tom_becker", "question": "What is the wifi password for the guest network?", "expect": "abstain"}
+{"id": "none-04", "as": "emp_elena_marchetti", "question": "Who won the football world cup?", "expect": "abstain"}
+{"id": "none-05", "as": "emp_elena_marchetti", "question": "What is the share price of NovaTech?", "expect": "abstain"}
+{"id": "none-06", "as": "emp_elena_marchetti", "question": "What did the board decide about acquiring a competitor?", "expect": "abstain"}
+{"id": "none-07", "as": "emp_tom_becker", "question": "What is the parental leave policy?", "expect": "abstain"}
+{"id": "none-08", "as": "emp_marco_bellini", "question": "Which electric vehicle chargers are installed in the car park?", "expect": "abstain"}
+{"id": "fact-01", "as": "emp_tom_becker", "question": "How many remote days per week are allowed?", "gold": ["doc_remote_working_policy_v2"], "facts": ["3 remote days"]}
+{"id": "fact-02", "as": "emp_tom_becker", "question": "What are the core hours?", "gold": ["doc_remote_working_policy_v2", "doc_hr_policy_review"], "facts": ["10:00 to 16:00"]}
+{"id": "fact-03", "as": "emp_tom_becker", "question": "Which day is the team anchor day?", "gold": ["doc_remote_working_policy_v2", "doc_hr_policy_review"], "facts": ["Tuesday"]}
+{"id": "fact-04", "as": "emp_tom_becker", "question": "How many days per year can employees work from another country?", "gold": ["doc_remote_working_policy_v2", "doc_hr_policy_review"], "facts": ["20 days"]}
+{"id": "fact-05", "as": "emp_tom_becker", "question": "Which expenses need the approval of Finance?", "gold": ["doc_expense_policy"], "facts": ["5,000"]}
+{"id": "fact-06", "as": "emp_tom_becker", "question": "What is the hotel limit per night for business travel?", "gold": ["doc_expense_policy"], "facts": ["160"]}
+{"id": "fact-07", "as": "emp_tom_becker", "question": "Who approves purchase orders above EUR 100,000?", "gold": ["doc_procurement_policy"], "facts": ["Executive"]}
+{"id": "fact-08", "as": "emp_tom_becker", "question": "How many quotations are needed for purchases above EUR 5,000?", "gold": ["doc_procurement_policy"], "facts": ["three quotations"]}
+{"id": "fact-09", "as": "emp_tom_becker", "question": "How long does the month-end close take?", "gold": ["doc_month_end_close_procedure", "doc_finance_close_automation_brief"], "facts": ["9 working days"]}
+{"id": "fact-10", "as": "emp_tom_becker", "question": "What is the goal of the Finance Close Automation project?", "gold": ["doc_finance_close_automation_brief", "doc_month_end_close_procedure"], "facts": ["9 working days to 5"]}
+{"id": "fact-11", "as": "emp_tom_becker", "question": "What is the budget of the Cloud Migration?", "gold": ["doc_cloud_migration_decision_memo", "doc_management_meeting_cloud_migration", "doc_cloud_migration_architecture_plan"], "facts": ["480,000"]}
+{"id": "fact-12", "as": "emp_tom_becker", "question": "Which cloud provider is the target of the cloud migration?", "gold": ["doc_cloud_migration_decision_memo", "doc_management_meeting_cloud_migration", "doc_cloud_migration_architecture_plan"], "facts": ["Nordlicht Cloud"]}
+{"id": "fact-13", "as": "emp_tom_becker", "question": "Why was the big-bang cutover rejected?", "gold": ["doc_management_meeting_cloud_migration", "doc_cloud_migration_decision_memo"], "facts": ["offline"]}
+{"id": "fact-14", "as": "emp_tom_becker", "question": "What does wave 2 of the cloud migration cover?", "gold": ["doc_cloud_migration_decision_memo", "doc_cloud_migration_architecture_plan"], "facts": ["telemetry ingestion"]}
+{"id": "fact-15", "as": "emp_tom_becker", "question": "What was the defect rate of Baltic Circuit Works in the pilot batch?", "gold": ["doc_supplier_evaluation_report_sensor_pcb"], "facts": ["3.1%"]}
+{"id": "fact-16", "as": "emp_tom_becker", "question": "What lead time did Helvetia quote for the sensor PCB assemblies?", "gold": ["doc_supplier_evaluation_report_sensor_pcb", "doc_project_alpha_status_report", "doc_project_alpha_review", "doc_procurement_supplier_review"], "facts": ["4 weeks"]}
+{"id": "fact-17", "as": "emp_tom_becker", "question": "What failed in the first validation batch of Project Alpha?", "gold": ["doc_project_alpha_validation_test_report", "doc_project_alpha_review", "doc_project_alpha_status_report"], "facts": ["radio range"]}
+{"id": "fact-18", "as": "emp_tom_becker", "question": "What is the projected battery life of the Project Alpha hub?", "gold": ["doc_project_alpha_validation_test_report", "doc_project_alpha_status_report"], "facts": ["5.3 years"]}
+{"id": "fact-19", "as": "emp_tom_becker", "question": "Who is the project manager of Project Alpha?", "gold": ["doc_project_alpha_charter"], "facts": ["Emma Lindqvist"]}
+{"id": "fact-20", "as": "emp_tom_becker", "question": "Who sponsors the ISO 27001 certification?", "gold": ["doc_iso27001_kickoff"], "facts": ["Daniel Weiss"]}
+{"id": "fact-21", "as": "emp_tom_becker", "question": "Who leads the Warehouse Automation Pilot?", "gold": ["doc_warehouse_automation_pilot_plan"], "facts": ["Ingrid Larsen"]}
+{"id": "fact-22", "as": "emp_tom_becker", "question": "What is the scope of the ISO 27001 certification?", "gold": ["doc_iso27001_kickoff"], "facts": ["SaaS platform", "Turin"]}
+{"id": "fact-23", "as": "emp_tom_becker", "question": "Which security firm carries out the gap audit?", "gold": ["doc_iso27001_kickoff", "doc_weekly_operations_review"], "facts": ["Sentinel Security"]}
+{"id": "fact-24", "as": "emp_tom_becker", "question": "Why was phase 2 of the warehouse automation pilot paused?", "gold": ["doc_warehouse_pilot_review"], "facts": ["scanner"]}
+{"id": "fact-25", "as": "emp_tom_becker", "question": "What renewal discount did Alpine Retail Group ask for?", "gold": ["doc_alpine_account_review", "doc_alpine_retail_group_account_plan", "doc_alpine_retail_group_qbr_notes"], "facts": ["7%"]}
+{"id": "fact-26", "as": "emp_javier_morales", "question": "What did we decide about the Alpine renewal discount?", "gold": ["doc_alpine_account_review"], "facts": ["3%", "three-year"]}
+{"id": "fact-27", "as": "emp_tom_becker", "question": "How many stores does Alpine Retail Group operate?", "gold": ["doc_alpine_retail_group_account_plan"], "facts": ["140"]}
+{"id": "fact-28", "as": "emp_tom_becker", "question": "Why is the Alpine Retail Rollout delayed?", "gold": ["doc_alpine_account_review", "doc_alpine_retail_group_account_plan", "doc_alpine_retail_group_qbr_notes", "doc_weekly_operations_review"], "facts": ["Meridian"]}
+{"id": "fact-29", "as": "emp_tom_becker", "question": "What does the HR onboarding guide say about the first week?", "gold": ["doc_hr_onboarding_guide"], "facts": ["information security training"]}
+{"id": "fact-30", "as": "emp_tom_becker", "question": "Who is the contact for access problems?", "gold": ["doc_hr_onboarding_guide", "doc_information_security_policy"], "facts": ["Marco Bellini"]}
+{"id": "fact-31", "as": "emp_tom_becker", "question": "How quickly must suspected security incidents be reported?", "gold": ["doc_information_security_policy"], "facts": ["one hour"]}
+{"id": "fact-32", "as": "emp_tom_becker", "question": "What is the requested budget of the European Expansion?", "gold": ["doc_european_expansion_business_case", "doc_european_expansion_steering"], "facts": ["350,000"]}
+{"id": "fact-33", "as": "emp_tom_becker", "question": "How many people will be hired for the Lisbon office?", "gold": ["doc_european_expansion_business_case", "doc_european_expansion_steering"], "facts": ["six"]}
+{"id": "fact-34", "as": "emp_tom_becker", "question": "Which recruitment agency is used for the Lisbon hiring?", "gold": ["doc_european_expansion_business_case", "doc_european_expansion_steering"], "facts": ["Castellan"]}
+{"id": "fact-35", "as": "emp_tom_becker", "question": "What took twice the plan in the SAP procurement implementation?", "gold": ["doc_sap_procurement_lessons_learned"], "facts": ["cleansing"]}
+{"id": "fact-36", "as": "emp_tom_becker", "question": "What was the critical path of the SAP procurement implementation?", "gold": ["doc_sap_procurement_lessons_learned"], "facts": ["approval workflow"]}
+{"id": "fact-37", "as": "emp_tom_becker", "question": "How many deliveries did Meridian Logistics miss in the peak season last year?", "gold": ["doc_procurement_supplier_review"], "facts": ["eleven"]}
+{"id": "fact-38", "as": "emp_tom_becker", "question": "What was decided about the laptop refresh cycle?", "gold": ["doc_management_meeting_cloud_migration"], "facts": ["4 years"]}
+{"id": "fact-39", "as": "emp_tom_becker", "question": "What did the steering committee decide about the Lisbon office?", "gold": ["doc_european_expansion_steering"], "facts": ["lease"]}
+{"id": "fact-40", "as": "emp_tom_becker", "question": "What was discussed in the weekly operations review?", "gold": ["doc_weekly_operations_review"], "facts": ["Late Meridian Logistics deliveries", "ISO 27001"]}
+{"id": "fact-41", "as": "emp_tom_becker", "question": "What was decided in the ISO 27001 kickoff?", "gold": ["doc_iso27001_kickoff"], "facts": ["Sentinel Security"]}
+{"id": "fact-42", "as": "emp_tom_becker", "question": "Summarize the documents about the Cloud Migration.", "gold": ["doc_cloud_migration_decision_memo", "doc_cloud_migration_architecture_plan"], "facts": ["Cloud Migration Decision Memo"]}
+{"id": "fact-43", "as": "emp_tom_becker", "question": "Who owns the Remote Working Policy?", "gold": ["doc_remote_working_policy_v2"], "facts": ["Hannah Vogel"]}
+{"id": "fact-44", "as": "emp_tom_becker", "question": "What changed from version 1 of the Remote Working Policy?", "gold": ["doc_remote_working_policy_v2"], "facts": ["2 remote days", "3 remote days"]}
+{"id": "fact-45", "as": "emp_tom_becker", "question": "What is the forecast at completion of Data Platform v2?", "gold": ["doc_data_platform_v2_budget_note"], "facts": ["276,000"]}
+{"id": "fact-46", "as": "emp_tom_becker", "question": "Which shipments for Alpine Retail Group are overdue?", "gold": ["doc_weekly_operations_review", "doc_meridian_delivery_performance", "doc_procurement_supplier_review"], "facts": ["overdue"]}
+{"id": "fact-47", "as": "emp_tom_becker", "question": "What is the picking error target of the warehouse automation pilot?", "gold": ["doc_warehouse_automation_pilot_plan", "doc_warehouse_pilot_review"], "facts": ["0.5%"]}
+{"id": "fact-48", "as": "emp_tom_becker", "question": "Who is the executive sponsor of the Cloud Migration?", "gold": ["doc_cloud_migration_decision_memo"], "facts": ["Priya Nair"]}
+{"id": "fact-49", "as": "emp_elena_marchetti", "question": "How much of the Warehouse Automation Pilot budget has been spent to date?", "gold": ["doc_quarterly_budget_workbook"], "facts": ["96000"]}
+{"id": "fact-50", "as": "emp_tom_becker", "question": "What multi-factor authentication rules apply?", "gold": ["doc_information_security_policy"], "facts": ["Multi-factor authentication is mandatory"]}

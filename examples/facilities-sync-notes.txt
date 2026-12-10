@@ -1,0 +1,17 @@
+# Facilities Sync
+
+Date: 24 November 2026
+
+Attendees: Paolo Conti (Operations), Marco Bellini (Operations), Ingrid Larsen (Operations), Renate Holzer (Bauwerk Service GmbH)
+
+Paolo Conti: The meeting room booking system is replaced next month. We agreed to keep the old system running in parallel for two weeks.
+
+Marco Bellini: I am worried about the risk that badge readers lose their connection during the switch.
+
+Ingrid Larsen: The warehouse needs its own schedule. Ingrid Larsen will send the warehouse shift plan to Marco Bellini by 1 December 2026.
+
+Renate Holzer: Bauwerk Service GmbH can install the new readers in one weekend. We should follow up on the quotation next week.
+
+Paolo Conti: Good. It was decided that Bauwerk Service GmbH installs the readers on the first weekend of next month. Is that fine for everyone?
+
+Marco Bellini: Yes. Marco Bellini will test the badge readers in the Turin office before the switch.

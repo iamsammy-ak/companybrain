@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Every colour in the app comes from these (RGB triplets so Tailwind can apply alpha). */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: navy ink, lifted in three steps. */
+  --bg: 9 12 24;
+  --sunken: 6 8 17;
+  --panel: 15 19 35;
+  --raised: 22 27 48;
+  --line: 34 41 66;
+  --line-strong: 53 62 96;
+
+  /* Text. Contrast on --panel: fg 15.6:1, fg-2 8.9:1, fg-3 5.8:1. */
+  --fg: 233 236 246;
+  --fg-2: 174 181 204;
+  --fg-3: 135 144 173;
+
+  /* Accents: violet carries identity and primary actions, electric blue carries links and evidence. */
+  --violet: 160 147 250;
+  --violet-solid: 108 92 231;
+  --blue: 96 165 255;
+
+  /* Status (reserved; never used for entity types). */
+  --ok: 61 214 140;
+  --warn: 242 184 75;
+  --danger: 244 112 127;
+
+  /* Highlighted passage in the document viewer. */
+  --mark: 250 204 80;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: 'cv11', 'ss01', 'calt';
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
+  ::selection {
+    background: rgb(var(--violet-solid) / 0.55);
+    color: rgb(var(--fg));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--blue));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--fg-3));
+    opacity: 1;
+  }
+  /* Thin, quiet scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line-strong));
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The one restrained gradient: a violet-to-blue edge used on the mark, the composer and key rules. */
+  .brand-gradient {
+    background-image: linear-gradient(120deg, rgb(154 139 255), rgb(63 140 255));
+  }
+  .brand-text {
+    background-image: linear-gradient(100deg, rgb(196 188 255), rgb(128 180 255));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline-gradient {
+    background-image: linear-gradient(90deg, transparent, rgb(var(--violet) / 0.5), rgb(var(--blue) / 0.5), transparent);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--raised)) 25%, rgb(var(--line)) 50%, rgb(var(--raised)) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  /* Layouts that follow the width of their container, not of the window (the Ask page sits beside two rails). */
+  .cq {
+    container-type: inline-size;
+  }
+  .answer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps-grid,
+  .trace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container (min-width: 440px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 720px) {
+    .steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .trace-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (min-width: 860px) {
+    .answer-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 350px);
+    }
+    .answer-aside {
+      position: sticky;
+      top: 72px;
+      align-self: start;
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+  }
+
+  /* Answer prose (Ask). */
+  .prose-answer {
+    @apply text-[15px] leading-[1.75] text-fg;
+    overflow-wrap: anywhere;
+  }
+  .prose-answer p {
+    margin: 0 0 0.85em;
+  }
+  .prose-answer p:last-child {
+    margin-bottom: 0;
+  }
+  .prose-answer strong {
+    @apply font-semibold text-fg;
+  }
+  .prose-answer ul,
+  .prose-answer ol {
+    margin: 0.4em 0 0.9em;
+    padding-left: 0;
+    list-style: none;
+  }
+  .prose-answer li {
+    position: relative;
+    padding-left: 1.15rem;
+    margin: 0.4em 0;
+  }
+  .prose-answer ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: rgb(var(--violet));
+  }
+  .prose-answer ol {
+    counter-reset: item;
+  }
+  .prose-answer ol > li {
+    counter-increment: item;
+    padding-left: 1.5rem;
+  }
+  .prose-answer ol > li::before {
+    content: counter(item) '.';
+    position: absolute;
+    left: 0;
+    color: rgb(var(--fg-3));
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-answer h1,
+  .prose-answer h2,
+  .prose-answer h3 {
+    @apply mb-2 mt-4 text-base font-semibold text-fg;
+  }
+  .prose-answer a {
+    @apply text-blue underline decoration-blue/40 underline-offset-2;
+  }
+  .prose-answer code {
+    @apply rounded bg-raised px-1 py-0.5 font-mono text-[13px];
+  }
+  .prose-answer table {
+    @apply my-3 w-full border-collapse text-sm;
+  }
+  .prose-answer th,
+  .prose-answer td {
+    @apply border border-line px-2 py-1 text-left;
+  }
+
+  /* Extracted document text (viewer). */
+  .doc-text {
+    @apply whitespace-pre-wrap text-[14px] leading-[1.8] text-fg-2;
+    overflow-wrap: anywhere;
+  }
+  .doc-text mark,
+  mark.passage {
+    background: rgb(var(--mark) / 0.2);
+    color: rgb(var(--fg));
+    box-shadow: 0 0 0 1px rgb(var(--mark) / 0.45);
+    border-radius: 3px;
+    padding: 1px 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  mark.hit {
+    background: rgb(var(--blue) / 0.22);
+    color: rgb(var(--fg));
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgb(var(--blue) / 0.4);
+  }
+  mark.hit.current {
+    background: rgb(var(--blue) / 0.5);
+  }
+}
