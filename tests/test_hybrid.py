@@ -14,11 +14,14 @@ import pytest
 
 from companybrain.answer.service import ask
 from companybrain.config import Settings
+from companybrain.knowledge.view import Records
 from companybrain.pipeline.stages import SKIP_EMBEDDING
 from companybrain.retrieval.embeddings import SemanticEngine, fastembed_installed, from_blob, to_blob
+from companybrain.retrieval.retrieve import DENSE_SUPPORT, retrieve
+from companybrain.retrieval.understand import understand
 from companybrain.runtime import Brain
 
-from .conftest import EMPLOYEE, TODAY, leaks, settings_for, who
+from .conftest import COMPANY, EMPLOYEE, TODAY, leaks, settings_for, who
 
 pytestmark = pytest.mark.models
 
@@ -68,8 +71,8 @@ def test_hybrid_engine_embeds_every_passage(hybrid_brain: Brain) -> None:
                                                                          "doc_finance_close_automation_brief"}),
 ])
 def test_paraphrased_questions_rank_the_right_source(hybrid_brain: Brain, question: str, gold: set[str]) -> None:
-    """Dense similarity changes the ranking. It does not change the answer gate, which stays lexical: a
-    paraphrase that shares too few words with its source is still refused rather than guessed at."""
+    """Dense similarity changes the ranking. The answer gate stays lexical: a paraphrase that shares too few
+    informative terms with its source is still refused rather than guessed at."""
     answer = ask(hybrid_brain, who(hybrid_brain, EMPLOYEE), question, persist=False)
     trace = answer["trace"]["retrieval"]
     assert answer["engine"]["retrieval"] == "hybrid" and trace["engine"] == "hybrid"
@@ -93,3 +96,24 @@ def test_hybrid_retrieval_is_still_filtered_by_permissions(hybrid_brain: Brain) 
                      "What are the payment terms in the Helvetia supply contract?"):
         answer = ask(hybrid_brain, who(hybrid_brain, EMPLOYEE), question, persist=False)
         assert not leaks({k: v for k, v in answer.items() if k != "question"}), question
+
+
+def test_dense_similarity_is_a_second_opinion_that_only_supports_answering(hybrid_brain: Brain) -> None:
+    principal = who(hybrid_brain, EMPLOYEE)
+    records = Records(hybrid_brain, principal)
+    index = hybrid_brain.index.scope(principal)
+    question = "How many remote days per week are allowed?"
+    understanding = understand(question, hybrid_brain.gazetteer(COMPANY), records, hybrid_brain.today(), None)
+    result = retrieve(hybrid_brain, index, records, understanding)
+    assert result.engine == "hybrid" and result.best_position is not None
+    assert result.dense_similarity is not None and 0.0 < result.dense_similarity <= 1.0001
+    assert not result.dense_agrees or result.dense_similarity >= DENSE_SUPPORT
+    # What the keyword engine answers is answered with embeddings too, and an absent topic stays refused.
+    for asked, fact in (("How many quotations are needed for a purchase above five thousand euros?",
+                         "three quotations"),
+                        ("Is multi-factor login mandatory for remote access?", "Multi-factor authentication"),
+                        (question, "3 remote days")):
+        answer = ask(hybrid_brain, principal, asked, persist=False)
+        assert not answer["abstained"] and fact in answer["answer"], asked
+    for asked in ("Where can I park my bicycle at the office?", "What is the canteen menu on Fridays?"):
+        assert ask(hybrid_brain, principal, asked, persist=False)["abstained"], asked

@@ -128,6 +128,7 @@ export const answer: Answer = {
   question: 'What is our current remote working policy?',
   answer: 'The current version is **Remote Working Policy v2**. [1]\n- Employees may work remotely for up to 3 remote days per week. [2]\n- Tuesday is the team anchor day in the office. [2][3]',
   abstained: false,
+  tier: 'direct',
   question_type: 'policy',
   confidence: { score: 0.9, label: 'high', basis: 'The current version of the best-matching policy document.' },
   citations: [
@@ -179,6 +180,7 @@ export const abstained: Answer = {
   question: 'What is the proposed salary review budget?',
   answer: "I couldn't find this in the company knowledge you have access to.",
   abstained: true,
+  tier: 'refused',
   confidence: { score: 0, label: 'none', basis: 'No passage you can access matches the question.' },
   citations: [],
   related: { people: [], projects: [], decisions: [], meetings: [], organisations: [], documents: [] },

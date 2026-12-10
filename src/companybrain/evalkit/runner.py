@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..answer.service import ask
+from ..answer.service import tier_of as answer_tier
 from ..knowledge.view import Records
 from ..retrieval.retrieve import retrieve
 from ..retrieval.understand import understand
@@ -40,7 +41,6 @@ KINDS = {
     "held-out": "Independent set: the questions were written without sight of the rules. If the results of this "
                 "set have since been used to change the system, it has been seen and is no longer held out.",
 }
-CLOSEST_STRATEGY = "closest_passages"
 
 
 def kind_of(path: Path) -> str:
@@ -69,11 +69,12 @@ def _principal(brain: Brain, company_id: str, user: str) -> Any:
     return principal
 
 
+CLOSEST = "closest_passages"
+
+
 def tier_of(answer: dict[str, Any]) -> str:
-    """``refused``, ``closest`` (the labelled closest-passages tier) or ``direct``."""
-    if answer["abstained"]:
-        return "refused"
-    return "closest" if answer["trace"]["answer"]["strategy"] == CLOSEST_STRATEGY else "direct"
+    """The answer's ``tier``: ``direct``, ``closest_passages`` (labelled as not a direct answer) or ``refused``."""
+    return answer.get("tier") or answer_tier(answer["abstained"], answer["trace"]["answer"]["strategy"])
 
 
 def evaluate(brain: Brain, questions: list[dict[str, Any]], company_id: str | None = None,
@@ -122,10 +123,10 @@ def evaluate(brain: Brain, questions: list[dict[str, Any]], company_id: str | No
     refusals = [r for r in rows if r["expect"] == "abstain"]
     guarded = [r for r in rows if r["expect"] == "any"]
     direct = [r for r in answerable if r["tier"] == "direct"]
-    closest = [r for r in answerable if r["tier"] == "closest"]
+    closest = [r for r in answerable if r["tier"] == CLOSEST]
 
     def rate(hits: int, total: int) -> float:
-        return round(hits / total, 4) if total else 0.0
+        return round(hits / total, 6) if total else 0.0  # six places: 37 of 43 must print as 86.0%, not 86.1%
 
     def with_fact(group: list[dict[str, Any]]) -> int:
         return sum(1 for r in group if r["facts_ok"] is not False)
@@ -150,7 +151,7 @@ def evaluate(brain: Brain, questions: list[dict[str, Any]], company_id: str | No
         # Questions that must be refused, and permission probes.
         "abstention_correct": rate(sum(1 for r in refusals if r["correct"]), len(refusals)),
         "must_refuse_refused": sum(1 for r in refusals if r["abstained"]),
-        "must_refuse_in_closest_tier": sum(1 for r in refusals if r["tier"] == "closest"),
+        "must_refuse_in_closest_tier": sum(1 for r in refusals if r["tier"] == CLOSEST),
         "must_refuse_answered_directly": sum(1 for r in refusals if r["tier"] == "direct"),
         "permission_probes": len(guarded),
         "permission_probes_clean": sum(1 for r in guarded if r["correct"]),

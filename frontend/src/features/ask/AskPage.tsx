@@ -243,7 +243,8 @@ export function AskPage() {
   const answers = (conversation.data?.messages ?? []).map((m) => m.answer).filter((a): a is Answer => Boolean(a))
   const count = answers.length
   useEffect(() => {
-    if (count > 0 || ask.isPending) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    // Bring the newest turn to the top of the view, so the question and the start of its answer are what is read first.
+    if (count > 0 || ask.isPending) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [count, ask.isPending])
 
   const onAsk = useCallback((question: string) => askQuestion(question), [askQuestion])
@@ -345,12 +346,12 @@ export function AskPage() {
                 )}
                 {conversation.isError && <ErrorState error={conversation.error} what="This conversation" backTo="/ask" backLabel="Ask a new question" onRetry={() => void conversation.refetch()} />}
                 {answers.map((answer, index) => (
-                  <div key={answer.message_id ?? index} className={cn(index > 0 && 'border-t border-line pt-12')}>
+                  <div key={answer.message_id ?? index} ref={index === answers.length - 1 && !ask.isPending ? endRef : undefined} className={cn('scroll-mt-20', index > 0 && 'border-t border-line pt-12')}>
                     <AnswerView answer={answer} onFollowUp={onAsk} busy={ask.isPending} />
                   </div>
                 ))}
                 {ask.isPending && (
-                  <div className={cn(answers.length > 0 && 'border-t border-line pt-12')}>
+                  <div ref={endRef} className={cn('scroll-mt-20', answers.length > 0 && 'border-t border-line pt-12')}>
                     <PendingTurn question={ask.variables ?? ''} />
                   </div>
                 )}
@@ -363,7 +364,6 @@ export function AskPage() {
                     </Button>
                   </div>
                 )}
-                <div ref={endRef} />
               </div>
             </div>
             {!conversation.isError && (

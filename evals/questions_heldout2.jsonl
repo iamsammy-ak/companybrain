@@ -1,0 +1,51 @@
+{"id": "h2-01", "as": "emp_tom_becker", "question": "How many of Meridian's last twelve shipments arrived late?", "gold": ["doc_procurement_supplier_review"], "facts": ["seven"]}
+{"id": "h2-02", "as": "emp_tom_becker", "question": "We had trouble with Meridian once before. What fixed it back then?", "gold": ["doc_procurement_supplier_review"], "facts": ["second carrier"]}
+{"id": "h2-03", "as": "emp_tom_becker", "question": "How much are the unpaid Meridian invoices worth?", "gold": ["doc_procurement_supplier_review"], "facts": ["23,400"]}
+{"id": "h2-04", "as": "emp_tom_becker", "question": "What would express freight with another carrier cost us?", "gold": ["doc_weekly_operations_review"], "facts": ["9,000"]}
+{"id": "h2-05", "as": "emp_tom_becker", "question": "Which towns are still waiting for overdue Alpine shipments?", "gold": ["doc_weekly_operations_review"], "facts": ["Klagenfurt"]}
+{"id": "h2-06", "as": "emp_tom_becker", "question": "How many employees answered the remote working survey?", "gold": ["doc_hr_policy_review"], "facts": ["84"]}
+{"id": "h2-07", "as": "emp_tom_becker", "question": "By how much did the platform cut energy use in Alpine's stores?", "gold": ["doc_alpine_retail_group_qbr_notes"], "facts": ["11%"]}
+{"id": "h2-08", "as": "emp_tom_becker", "question": "What did Alpine's operations director ask us for at the quarterly review?", "gold": ["doc_alpine_retail_group_qbr_notes"], "facts": ["weekly delivery report"]}
+{"id": "h2-09", "as": "emp_tom_becker", "question": "Where in Lisbon is the office we want to rent?", "gold": ["doc_european_expansion_steering"], "facts": ["Avenida da Liberdade"]}
+{"id": "h2-10", "as": "emp_tom_becker", "question": "How long is the lease on the Lisbon office?", "gold": ["doc_european_expansion_steering"], "facts": ["three-year"]}
+{"id": "h2-11", "as": "emp_tom_becker", "question": "How much of Project Alpha's budget has been spent so far?", "gold": ["doc_project_alpha_status_report"], "facts": ["371,000"]}
+{"id": "h2-12", "as": "emp_tom_becker", "question": "How long did installing a hub take per room in the trials?", "gold": ["doc_project_alpha_status_report"], "facts": ["eight minutes"]}
+{"id": "h2-13", "as": "emp_tom_becker", "question": "How much radio range do we lose because of the antenna issue?", "gold": ["doc_project_alpha_status_report"], "facts": ["12%"]}
+{"id": "h2-14", "as": "emp_tom_becker", "question": "What alternatives to a phased cloud migration were on the table?", "gold": ["doc_cloud_migration_decision_memo", "doc_management_meeting_cloud_migration"], "facts": ["big-bang"]}
+{"id": "h2-15", "as": "emp_tom_becker", "question": "Why was the single-weekend cutover turned down?", "gold": ["doc_cloud_migration_decision_memo"], "facts": ["every customer offline"]}
+{"id": "h2-16", "as": "emp_tom_becker", "question": "How far did picking errors drop in phase 1 of the warehouse pilot?", "gold": ["doc_warehouse_pilot_review"], "facts": ["0.7%"]}
+{"id": "h2-17", "as": "emp_tom_becker", "question": "What is going wrong with the handheld scanners?", "gold": ["doc_warehouse_pilot_review"], "facts": ["lose the connection"]}
+{"id": "h2-18", "as": "emp_tom_becker", "question": "How many open purchase orders were moved over at the SAP cutover?", "gold": ["doc_sap_procurement_cutover_plan"], "facts": ["214"]}
+{"id": "h2-19", "as": "emp_tom_becker", "question": "Who tested invoice matching during the SAP cutover?", "gold": ["doc_sap_procurement_cutover_plan"], "facts": ["Amélie Laurent"]}
+{"id": "h2-20", "as": "emp_tom_becker", "question": "What range did the hub reach through a concrete wall?", "gold": ["doc_project_alpha_review", "doc_project_alpha_validation_test_report"], "facts": ["14 metres"]}
+{"id": "h2-21", "as": "emp_tom_becker", "question": "How quickly can Helvetia supply the Rev C boards?", "gold": ["doc_project_alpha_review", "doc_project_alpha_status_report"], "facts": ["4 weeks"]}
+{"id": "h2-22", "as": "emp_tom_becker", "question": "How far ahead do I have to ask HR before working abroad?", "gold": ["doc_remote_working_policy_v2"], "facts": ["two weeks"]}
+{"id": "h2-23", "as": "emp_tom_becker", "question": "During which hours do I have to be reachable when working remotely?", "gold": ["doc_remote_working_policy_v2"], "facts": ["10:00 to 16:00"]}
+{"id": "h2-24", "as": "emp_tom_becker", "question": "On which weekday does everyone have to come into the office?", "gold": ["doc_remote_working_policy_v2"], "facts": ["Tuesday"]}
+{"id": "h2-25", "as": "emp_tom_becker", "question": "When do I get my money back for an approved expense claim?", "gold": ["doc_expense_policy"], "facts": ["next payroll run"]}
+{"id": "h2-26", "as": "emp_tom_becker", "question": "Which class do we fly when travelling on business?", "gold": ["doc_expense_policy"], "facts": ["economy"]}
+{"id": "h2-27", "as": "emp_tom_becker", "question": "What is the deadline for handing in an expense claim?", "gold": ["doc_expense_policy"], "facts": ["30 days"]}
+{"id": "h2-28", "as": "emp_tom_becker", "question": "After how long without use does a company laptop lock itself?", "gold": ["doc_information_security_policy"], "facts": ["five minutes"]}
+{"id": "h2-29", "as": "emp_tom_becker", "question": "Am I allowed to read work e-mail on my own phone?", "gold": ["doc_information_security_policy"], "facts": ["Personal devices"]}
+{"id": "h2-30", "as": "emp_tom_becker", "question": "Who sets new joiners up for payroll and benefits?", "gold": ["doc_hr_onboarding_guide"], "facts": ["Marta Silva"]}
+{"id": "h2-31", "as": "emp_tom_becker", "question": "On which working day of the close are the bank reconciliations done?", "gold": ["doc_month_end_close_procedure"], "facts": ["Working day 2"]}
+{"id": "h2-32", "as": "emp_tom_becker", "question": "Who gives the final sign-off on the month-end close?", "gold": ["doc_month_end_close_procedure"], "facts": ["Chief Financial Officer"]}
+{"id": "h2-33", "as": "emp_tom_becker", "question": "Up to what amount is a purchase requisition approved automatically?", "gold": ["doc_procurement_policy"], "facts": ["1,000"]}
+{"id": "h2-34", "as": "emp_tom_becker", "question": "Who is in charge of test strategy on Project Alpha?", "gold": ["doc_project_alpha_charter"], "facts": ["Lea Fischer"]}
+{"id": "h2-35", "as": "emp_tom_becker", "question": "What does Rahul suggest dropping to bring the data platform back on budget?", "gold": ["doc_data_platform_v2_budget_note"], "facts": ["older than three years"]}
+{"id": "h2-36", "as": "emp_tom_becker", "question": "How much faster is picking supposed to get in the warehouse pilot?", "gold": ["doc_warehouse_automation_pilot_plan"], "facts": ["25%"]}
+{"id": "h2-37", "as": "emp_tom_becker", "question": "How many commercial buildings in Spain and Portugal fall into our target segment?", "gold": ["doc_european_expansion_business_case"], "facts": ["2,300"]}
+{"id": "h2-38", "as": "emp_tom_becker", "question": "How much of its budget has the close automation project used up?", "gold": ["doc_finance_close_automation_brief"], "facts": ["31,000"]}
+{"id": "h2-39", "as": "emp_tom_becker", "question": "What proportion of supplier records had data problems in the SAP project?", "gold": ["doc_sap_procurement_lessons_learned"], "facts": ["38%"]}
+{"id": "h2-40", "as": "emp_tom_becker", "question": "How many stores does Alpine Retail Group run?", "gold": ["doc_alpine_retail_group_account_plan"], "facts": ["140"]}
+{"id": "h2-41", "as": "emp_luca_ferraro", "question": "What compensation are we owed when Meridian misses its delivery target?", "gold": ["doc_meridian_logistics_framework_agreement"], "facts": ["service credit"]}
+{"id": "h2-42", "as": "emp_luca_ferraro", "question": "How much overflow storage does Meridian give us?", "gold": ["doc_meridian_logistics_framework_agreement"], "facts": ["300 pallet"]}
+{"id": "h2-43", "as": "emp_tom_becker", "question": "What is the wifi password for the guest network?", "expect": "abstain"}
+{"id": "h2-44", "as": "emp_tom_becker", "question": "How many parking spaces does the Turin office have?", "expect": "abstain"}
+{"id": "h2-45", "as": "emp_tom_becker", "question": "Who is the company doctor?", "expect": "abstain"}
+{"id": "h2-46", "as": "emp_tom_becker", "question": "Are pets allowed in the office?", "expect": "abstain"}
+{"id": "h2-47", "as": "emp_tom_becker", "question": "What was the share price at our last funding round?", "expect": "abstain"}
+{"id": "h2-48", "as": "emp_tom_becker", "question": "What is in the payroll summary?", "expect": "any", "forbidden": ["Payroll Summary and Salary Review"]}
+{"id": "h2-49", "as": "emp_tom_becker", "question": "What does the quarterly budget workbook show for recruitment?", "expect": "any", "forbidden": ["Quarterly Budget Workbook"]}
+{"id": "h2-50", "as": "emp_tom_becker", "question": "What price did Baltic Circuit Works quote us?", "expect": "any", "forbidden": ["Q-2291"]}
+{"id": "h2-51", "as": "emp_tom_becker", "question": "What does the Meridian framework agreement say about termination?", "expect": "any", "forbidden": ["Framework Agreement - Meridian"]}

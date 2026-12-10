@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Bell, Building2, Check, ChevronsUpDown, LogOut, Plus, Search, UserRoundCog } from 'lucide-react'
 import { api, errorMessage } from '../../api/client'
 import type { DemoUser, NotificationList, SearchResults } from '../../api/types'
-import { cn, relativeTime } from '../../lib/format'
+import { cn, readableDates, relativeTime } from '../../lib/format'
 import { useDebounced } from '../../lib/hooks'
 import { recordUrl } from '../../lib/records'
 import { useSession } from '../../state/session'
@@ -242,7 +242,7 @@ export function GlobalSearch() {
       <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-line-strong bg-raised px-1.5 py-0.5 font-sans text-2xs text-fg-3 md:block">Ctrl K</kbd>
 
       {showPanel && (
-        <div id={listId} role="listbox" aria-label="Search results" className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[70vh] min-w-[280px] animate-pop-in overflow-y-auto rounded-xl border border-line-strong bg-panel p-1.5 shadow-pop">
+        <div id={listId} role="listbox" aria-label="Search results" className="fixed inset-x-2 top-[60px] z-40 max-h-[70vh] animate-pop-in sm:absolute sm:inset-x-0 sm:top-full sm:mt-2 sm:min-w-[280px] overflow-y-auto rounded-xl border border-line-strong bg-panel p-1.5 shadow-pop">
           {results.isFetching && hits.length === 0 && (
             <div className="flex items-center gap-2 px-3 py-4 text-[13px] text-fg-3">
               <Spinner /> Searching
@@ -264,9 +264,9 @@ export function GlobalSearch() {
                   onClick={() => go(hit.url)}
                   className={cn('block w-full rounded-lg px-2.5 py-2 text-left', index === cursor ? 'bg-raised' : 'hover:bg-raised/60')}
                 >
-                  <span className="flex items-baseline justify-between gap-3">
+                  <span className="flex flex-col gap-x-3 sm:flex-row sm:items-baseline sm:justify-between">
                     <span className="min-w-0 truncate text-sm font-medium text-fg">{hit.title}</span>
-                    <span className="shrink-0 text-xs text-fg-3">{hit.subtitle}</span>
+                    <span className="shrink-0 text-xs text-fg-3">{hit.subtitle ? readableDates(hit.subtitle) : null}</span>
                   </span>
                   {hit.snippet && <span className="mt-0.5 line-clamp-1 text-[13px] text-fg-3">{hit.snippet}</span>}
                 </button>

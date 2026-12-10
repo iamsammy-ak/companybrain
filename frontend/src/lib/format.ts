@@ -131,3 +131,8 @@ export function downloadText(filename: string, text: string, mime = 'text/csv;ch
   a.remove()
   URL.revokeObjectURL(url)
 }
+
+/** Labels from the API can carry ISO dates ("Decision · 2026-07-15"): show those dates the way the rest of the app does. */
+export function readableDates(text: string): string {
+  return text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (iso) => formatDate(iso))
+}

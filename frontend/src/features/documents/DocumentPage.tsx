@@ -294,7 +294,7 @@ function Intelligence({ doc, onAccess }: { doc: DocumentDetail; onAccess: () => 
             ...(doc.expiry_date ? [{ label: 'Expires', value: formatDate(doc.expiry_date) }] : []),
             { label: 'Source', value: doc.simulated ? <SimulatedBadge /> : doc.source_label },
             { label: 'File', value: `${doc.filename} · ${formatBytes(doc.size)}` },
-            { label: 'Indexed', value: `${formatNumber(doc.n_chunks)} passages, ${formatNumber(doc.n_chars)} characters${doc.n_pages ? `, ${doc.n_pages} pages` : ''}` },
+            { label: 'Indexed', value: `${formatNumber(doc.n_chunks)} ${doc.n_chunks === 1 ? 'passage' : 'passages'}, ${formatNumber(doc.n_chars)} characters${doc.n_pages ? `, ${doc.n_pages} ${doc.n_pages === 1 ? 'page' : 'pages'}` : ''}` },
           ]}
         />
         <Method>

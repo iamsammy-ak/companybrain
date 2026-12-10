@@ -26,7 +26,7 @@ from ..retrieval.understand import Understanding, understand
 from ..store import new_id
 from ..timeutil import now_iso
 from .citations import ABSTAIN, CitationBook, check, cited_numbers
-from .compose import MIN_COVERAGE, Composer, Draft
+from .compose import CLOSEST_STRATEGY, MIN_COVERAGE, Composer, Draft
 from .generate import generate
 
 if TYPE_CHECKING:
@@ -46,6 +46,15 @@ SUGGESTED_QUESTIONS = [
     "Who has experience with SAP procurement implementation?",
 ]
 _MARKER = re.compile(r"\[(\d{1,3})\](?!\()")
+
+
+def tier_of(abstained: bool, strategy: str) -> str:
+    """What kind of reply an answer is: ``direct`` (statements that answer the question), ``closest_passages``
+    (no direct statement was found; the nearest passages are quoted, labelled as such, with low confidence) or
+    ``refused`` (the fixed refusal sentence)."""
+    if abstained:
+        return "refused"
+    return CLOSEST_STRATEGY if strategy == CLOSEST_STRATEGY else "direct"
 
 
 def confidence_label(score: float) -> str:
@@ -271,6 +280,7 @@ def ask(brain: Brain, principal: Principal, question: str, conversation_id: str 
         "question": question,
         "answer": answer_text,
         "abstained": draft.abstained,
+        "tier": tier_of(draft.abstained, draft.strategy),
         "question_type": understanding.qtype,
         "confidence": {"score": score, "label": confidence_label(score),
                        "basis": draft.abstain_reason or "No supporting evidence." if draft.abstained
@@ -349,6 +359,9 @@ def get_conversation(brain: Brain, principal: Principal, conversation_id: str) -
         payload = row.get("payload")
         if isinstance(payload, dict):
             payload = {k: v for k, v in payload.items() if k != "context"}
+            if "tier" not in payload:  # an answer stored before the field existed
+                payload["tier"] = tier_of(bool(payload.get("abstained")),
+                                          ((payload.get("trace") or {}).get("answer") or {}).get("strategy", ""))
         messages.append({"id": row["id"], "role": row["role"], "content": row["content"], "answer": payload,
                          "created_at": row["created_at"]})
     return {"id": conversation["id"], "title": conversation["title"], "created_at": conversation["created_at"],

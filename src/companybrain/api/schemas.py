@@ -493,6 +493,7 @@ class Answer(BaseModel):
     question: str
     answer: str
     abstained: bool
+    tier: str = "direct"
     question_type: str
     confidence: Confidence
     citations: list[Citation]

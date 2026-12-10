@@ -72,6 +72,7 @@ Other commands:
 companybrain demo                                   # a walk-through in the terminal, no browser
 companybrain ask "What is our current remote working policy?" --as emp_tom_becker
 companybrain eval retrieval                         # the development question set
+companybrain eval retrieval --file evals/questions_heldout1.jsonl   # an independent set, labelled as such
 companybrain reset-demo                             # rebuild the demo company as of today
 ```
 
@@ -182,19 +183,57 @@ check, so the web app, the command line and the external API all pass through th
 against what a production deployment would use (PostgreSQL with pgvector, a graph database, hosted embeddings,
 single sign-on). [docs/API.md](docs/API.md) lists every endpoint with its request, response and access rule.
 
-### Measured on the development question set
+### Measured accuracy
 
-`companybrain eval retrieval` asks 87 questions as different users over a freshly built demo company and checks
-the retrieved documents, the facts in the answer, the citations and the refusals.
+`companybrain eval retrieval` asks a question set as different users over a freshly built demo company and checks
+the retrieved documents, the facts in the answer, the citations and the refusals. Every result states whether its
+set is a development set or an independent one, and counts separately: direct answers with the expected fact,
+answers in the "closest passages" tier, answers without the expected fact, and wrong refusals.
 
-| Engine | Gold document in top 1 / 3 / 5 | Answer has every expected fact | Must-refuse questions refused | Restricted facts leaked |
-|---|---|---|---|---|
-| Keyword (default) | 94.3% / 98.6% / 100% | 100% | 100% | 0 |
-| Hybrid (semantic extra) | 92.9% / 98.6% / 100% | 100% | 100% | 0 |
+An answer is one of three things. A **direct answer** quotes statements that cover the question. When no statement
+does but a passage the person may open is about the subject, the reply is the **closest passages**: up to three
+quoted sentences under the line "I couldn't find a direct statement of this; these are the closest passages you
+have access to", with low confidence. When the informative words of the question occur in nothing the person may
+open, the reply is the fixed **refusal**.
 
-These are development-set numbers: the rules and thresholds were tuned on these questions, which I wrote for this
-demo company, so they show that the system does what it was built to do on this data and say nothing about other
-data. Results are in `evals/results/`.
+**Development set** (`evals/questions_dev.jsonl`, 87 questions: 70 answerable, 14 that must be refused, 3
+permission probes). These are development-set figures: the rules and thresholds were tuned on these questions,
+which I wrote for this demo company, so they show that the system does what it was built to do on this data and
+are not a measurement of how it does on questions it has not seen.
+
+| Engine | Gold document in top 1 / 3 / 5 | Answer has every expected fact | Wrongly refused | Must-refuse questions refused | Restricted facts leaked |
+|---|---|---|---|---|---|
+| Keyword (default) | 94.3% / 98.6% / 100% | 100% (70 direct, 0 closest passages) | 0 | 14 of 14 | 0 |
+| Hybrid (semantic extra) | 92.9% / 98.6% / 100% | 100% (70 direct, 0 closest passages) | 0 | 14 of 14 | 0 |
+
+**First independent set** (`evals/questions_heldout1.jsonl`, 52 questions written without sight of the rules: 43
+answerable, 5 that must be refused, 4 permission probes; keyword engine).
+
+| | Before the fixes | After the fixes |
+|---|---|---|
+| Gold document in top 1 / 3 / 5 | 79.1% / 95.3% / 95.3% | 86.0% / 95.3% / 100% |
+| Answer has every expected fact | 41.9% (18 of 43) | 97.7% (42 of 43: 38 direct, 4 closest passages) |
+| Answered without the expected fact | 5 | 1 |
+| Wrongly refused | 20 | 0 |
+| Must-refuse questions refused | 5 of 5 | 5 of 5 |
+| Restricted facts leaked | 0 | 0 |
+
+The first run on this set scored 41.9% fact match: the answer gate had been fitted to the wording of the
+development questions and refused 20 documented facts that were asked in other words. The gate was rebuilt (word
+forms, general synonyms, numbers as words, a middle tier) and the same set now scores 97.7%. This set has now been
+seen: its results were used to change the system, so the 97.7% is no longer an independent measurement and a fresh
+set should be expected to score lower.
+
+Second independent set (`evals/questions_heldout2.jsonl`, 51 questions, written before the fixes were finished
+and kept out of the repository until they were; scored once, with nothing changed afterwards), keyword engine:
+the gold document is in the top 3 for 95.2% of the 42 answerable questions, and the answer contains the expected
+fact for 32 of 42 (76.2%: 27 direct answers and 5 in the closest-passages tier). Six answers quoted related
+passages without the fact and 4 documented facts were wrongly refused. All 5 unanswerable questions were refused
+and the 4 permission probes leaked nothing. This is the figure to quote for wording the rules have never seen;
+results are in `evals/results/questions_heldout2_keyword.md`.
+
+Results are in `evals/results/` (`questions_heldout1_keyword_initial` is the run before the fixes,
+`questions_heldout1_keyword_after` the run after them).
 
 ## Connecting a model
 
@@ -231,8 +270,16 @@ they are verbatim quotes.
   the rules were developed against it; unfamiliar layouts will be classified and summarised less well.
 - Extractive answers quote the best-matching sentences. When no single passage states the answer, the quotes can
   be related to the question without answering it.
-- With the semantic extra, ranking uses meaning as well as words, but the decision whether to answer is still
-  based on shared words. A paraphrase that shares few words with its source is refused.
+- The decision whether to answer rests on the informative words of the question, matched through word forms, a
+  small table of general synonyms and numbers written as words. A question that shares no informative word with
+  its source ("where can cyclists leave their bikes" against a section on bicycle storage) is still refused.
+- The gate also errs the other way. A question about something the documents do not cover, asked in words they
+  use for something else ("who is our auditor" against "the annual site audit"), can get quoted sentences that
+  are related and do not answer it. Each of them is a cited quote from a document the person may open; nothing
+  is written freely.
+- With the semantic extra, ranking uses meaning as well as words. For the decision to answer, similarity in
+  meaning only lowers the bar for the closest-passages tier when it agrees with the words; it never produces an
+  answer on its own and is never a reason to refuse.
 - People and organisations that are not in the directory are listed as unlinked mentions and do not become graph
   nodes.
 - Sixteen of the eighteen connectors are simulators. Sync is on demand only.
@@ -246,7 +293,7 @@ they are verbatim quotes.
 - PostgreSQL with pgvector, with the access filter inside the vector query.
 - Single sign-on and group mapping.
 - A first live connector (SharePoint or Google Drive) that maps source permissions to document access.
-- A held-out evaluation set written by someone other than the author of the rules.
+- A larger independent evaluation set, replaced by a fresh one after every change to the answer rules.
 - Model-assisted extraction with a review queue.
 
 ## Notes

@@ -82,6 +82,51 @@ describe('Ask CompanyBrain', () => {
     expect(within(article).getByTestId('engine-label')).toHaveTextContent('Extractive answer: no language model connected')
   })
 
+  it('shows an in-between tier exactly as the engine labels it: its note, its confidence and its citations', async () => {
+    const lead = "I couldn't find a direct statement of this; these are the closest passages you have access to:"
+    const tiered = {
+      ...answer,
+      question: 'How long is the notice period for hosting?',
+      tier: 'closest_passages',
+      answer: lead + ' [1]\n- "Either party may terminate with ninety days notice." [1]',
+      confidence: { score: 0.3, label: 'low', basis: 'No sentence states the answer directly. The quoted passages are the closest ones.' },
+      citations: answer.citations.slice(0, 1),
+      trace: { ...answer.trace, answer: { ...answer.trace.answer, strategy: 'closest_passages', notes: ['Closest passages, not a direct answer.'] } },
+    }
+    open({ 'POST /api/ask': tiered })
+    await userEvent.type(await screen.findByLabelText('Ask a question about the company'), 'How long is the notice period for hosting?{Enter}')
+
+    const article = await screen.findByTestId('answer')
+    expect(within(article).getByTestId('answer-tier')).toHaveTextContent('Closest passages')
+    const reading = within(article).getByTestId('related-reading')
+    expect(within(reading).getByTestId('answer-notes')).toHaveTextContent('Closest passages, not a direct answer.')
+    expect(reading).toHaveTextContent(lead)
+    expect(within(article).queryByTestId('abstained')).not.toBeInTheDocument()
+    expect(article).toHaveTextContent(lead)
+    expect(within(article).getByText('Low confidence')).toBeInTheDocument()
+    expect(within(article).getAllByRole('button', { name: /^Source 1/ }).length).toBeGreaterThan(0)
+    expect(article).toHaveTextContent('No sentence states the answer directly.')
+  })
+
+  it('names a tier it has never seen the way the API names it, and does not present it as the answer', async () => {
+    const other = { ...answer, tier: 'partial_evidence', confidence: { ...answer.confidence, label: 'low', score: 0.2 } }
+    open({ 'POST /api/ask': other })
+    await userEvent.type(await screen.findByLabelText('Ask a question about the company'), 'What is our current remote working policy?{Enter}')
+    const article = await screen.findByTestId('answer')
+    expect(within(article).getByTestId('answer-tier')).toHaveTextContent('Partial evidence')
+    expect(within(article).getByTestId('related-reading')).toBeInTheDocument()
+    expect(within(article).queryByTestId('abstained')).not.toBeInTheDocument()
+  })
+
+  it('shows no note strip when the engine sends none', async () => {
+    open({ 'POST /api/ask': answer })
+    await userEvent.type(await screen.findByLabelText('Ask a question about the company'), 'What is our current remote working policy?{Enter}')
+    const article = await screen.findByTestId('answer')
+    expect(within(article).queryByTestId('answer-notes')).not.toBeInTheDocument()
+    expect(within(article).queryByTestId('answer-tier')).not.toBeInTheDocument()
+    expect(within(article).queryByTestId('related-reading')).not.toBeInTheDocument()
+  })
+
   it('runs a question handed over in the address (Investigate on an insight)', async () => {
     const { api } = open({ 'POST /api/ask': answer }, '/ask?q=What%20are%20the%20payment%20terms%3F')
     await screen.findByTestId('answer')

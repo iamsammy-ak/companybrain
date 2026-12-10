@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, Building2, Check, ChevronDown, Copy, Cpu, FileSearch, FileText, FolderKanban, Gavel, ListChecks, SearchX, ShieldCheck, Sparkles, UserRound, Users, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Building2, Check, ChevronDown, Copy, Cpu, FileSearch, FileText, FolderKanban, Gavel, Info, ListChecks, SearchX, ShieldCheck, Sparkles, UserRound, Users, type LucideIcon } from 'lucide-react'
 import type { Answer, Citation, TraceAnswer, TracePermission, TraceRetrieval, TraceUnderstanding } from '../../api/types'
 import { ConfidenceBadge, SimulatedBadge, SupersededBadge } from '../../components/badges'
 import { CitedMarkdown } from '../../components/CitedMarkdown'
@@ -240,6 +240,7 @@ export function HowAnswered({ answer }: { answer: Answer }) {
               </Row>
               {composed.abstain_reason && <Row label="Not answered">{composed.abstain_reason}</Row>}
               {composed.model_note && <Row label="Model">{composed.model_note}</Row>}
+              {composed.notes && composed.notes.length > 0 && <Row label="Notes">{composed.notes.join(" ")}</Row>}
               <Row label="Confidence">
                 {humanize(answer.confidence.label)} ({answer.confidence.score.toFixed(2)}). {answer.confidence.basis}
               </Row>
@@ -249,13 +250,13 @@ export function HowAnswered({ answer }: { answer: Answer }) {
             <div className="col-span-full min-w-0">
               <h4 className="mb-2 text-xs font-semibold text-fg">Top passages after ranking</h4>
               <div className="overflow-x-auto rounded-lg border border-line">
-                <table className="w-full min-w-[520px] text-left text-xs">
+                <table className="w-full min-w-[400px] text-left text-xs">
                   <thead className="text-fg-3">
                     <tr className="border-b border-line">
                       <th className="px-3 py-2 font-medium">Document</th>
                       <th className="px-3 py-2 font-medium">Why it ranked</th>
                       <th className="px-3 py-2 text-right font-medium">Score</th>
-                      <th className="px-3 py-2 font-medium">Used</th>
+                      <th className="whitespace-nowrap px-3 py-2 font-medium">Used</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -268,7 +269,7 @@ export function HowAnswered({ answer }: { answer: Answer }) {
                         </td>
                         <td className="px-3 py-2 text-fg-3">{p.reasons && p.reasons.length > 0 ? p.reasons.join('; ') : 'Text match'}</td>
                         <td className="tabular px-3 py-2 text-right text-fg-2">{p.score.toFixed(2)}</td>
-                        <td className="px-3 py-2">{p.cited ? <Badge tone="violet">Cited</Badge> : <span className="text-fg-3">Not cited</span>}</td>
+                        <td className="whitespace-nowrap px-3 py-2">{p.cited ? <Badge tone="violet">Cited</Badge> : <span className="text-fg-3">Not cited</span>}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -340,10 +341,33 @@ export function EngineLine({ answer }: { answer: Pick<Answer, 'engine'> }) {
   )
 }
 
+/**
+ * Notes the answer engine attached to this answer, shown exactly as it sent them (for example that the passages
+ * are the closest ones and not a direct answer, or that a known conflict between documents was added).
+ */
+function AnswerNotes({ answer }: { answer: Answer }) {
+  const notes = (answer.trace.answer as TraceAnswer).notes?.filter((n) => n.trim().length > 0) ?? []
+  if (notes.length === 0) return null
+  return (
+    <ul className="space-y-1.5 rounded-lg border border-warn/35 bg-warn/[0.07] px-3.5 py-2.5" data-testid="answer-notes" aria-label="Notes on this answer">
+      {notes.map((note) => (
+        <li key={note} className="flex items-start gap-2 text-[13px] leading-relaxed text-fg">
+          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn" aria-hidden />
+          <span>{note}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function AnswerView({ answer, onFollowUp, busy }: { answer: Answer; onFollowUp: (question: string) => void; busy: boolean }) {
   const navigate = useNavigate()
   const [active, setActive] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
+  // The API names the kind of reply. Only a reply it calls direct is laid out as the answer; any other tier it
+  // may send is shown under its own name as related reading, and a refusal keeps the fixed refusal sentence.
+  const tier = answer.tier || 'direct'
+  const direct = tier === 'direct'
 
   const open = useCallback(
     (c: Citation) => {
@@ -370,7 +394,14 @@ export function AnswerView({ answer, onFollowUp, busy }: { answer: Answer; onFol
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <EngineLine answer={answer} />
-            <ConfidenceBadge label={answer.confidence.label} />
+            <span className="flex flex-wrap items-center gap-1.5">
+              {!direct && !answer.abstained && (
+                <span data-testid="answer-tier">
+                  <Badge tone="warn">{humanize(tier)}</Badge>
+                </span>
+              )}
+              <ConfidenceBadge label={answer.confidence.label} />
+            </span>
           </div>
 
           {answer.abstained ? (
@@ -387,8 +418,18 @@ export function AnswerView({ answer, onFollowUp, busy }: { answer: Answer; onFol
                 </div>
               </div>
             </div>
+          ) : direct ? (
+            <>
+              <AnswerNotes answer={answer} />
+              <CitedMarkdown content={answer.answer} citations={answer.citations} onOpen={open} onHover={setActive} active={active} />
+            </>
           ) : (
-            <CitedMarkdown content={answer.answer} citations={answer.citations} onOpen={open} onHover={setActive} active={active} />
+            <section className="space-y-3 rounded-xl border border-dashed border-warn/40 bg-panel/60 p-4 sm:p-5" data-testid="related-reading" aria-label={humanize(tier)}>
+              <AnswerNotes answer={answer} />
+              <div>
+                <CitedMarkdown content={answer.answer} citations={answer.citations} onOpen={open} onHover={setActive} active={active} />
+              </div>
+            </section>
           )}
 
           {!answer.abstained && (

@@ -1725,6 +1725,11 @@ export interface components {
             answer: string;
             /** Abstained */
             abstained: boolean;
+            /**
+             * Tier
+             * @default direct
+             */
+            tier: string;
             /** Question Type */
             question_type: string;
             confidence: components["schemas"]["Confidence"];
@@ -2787,6 +2792,11 @@ export interface components {
             answer: string;
             /** Abstained */
             abstained: boolean;
+            /**
+             * Tier
+             * @default direct
+             */
+            tier: string;
             /** Question Type */
             question_type: string;
             confidence: components["schemas"]["Confidence"];

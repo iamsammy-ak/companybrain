@@ -50,6 +50,7 @@ access rule of each endpoint are written by hand.
   "question": "What is our current remote working policy?",
   "answer": "The current version is **Remote Working Policy v2** (version 2, effective ...). [1]\n- Employees may work remotely for up to 3 remote days per week, agreed with their manager. [2]\n...",
   "abstained": false,
+  "tier": "direct",
   "question_type": "policy",
   "confidence": {"score": 0.9, "label": "high", "basis": "The current version of the best-matching policy document; superseded versions are not quoted."},
   "citations": [
@@ -97,7 +98,13 @@ access rule of each endpoint are written by hand.
   `text[char_start:char_end]` of `GET /api/documents/{id}/text`; `excerpt` is the surrounding passage and
   `highlights` are offsets of the quote inside `excerpt`) or `kind: "record"` (a structured record such as a
   project, a person or a decision: `record` is `{type, id, name, url}` and the document fields are null).
-- When nothing the caller may view supports an answer: `abstained: true`, `answer` is exactly
+- `tier` says which of three replies this is. `direct`: the statements answer the question. `closest_passages`:
+  no statement that answers it directly was found, but passages the caller may view are about its subject; up to
+  three of their sentences are quoted under the first line `I couldn't find a direct statement of this; these are
+  the closest passages you have access to:`, `confidence.label` is `low` (score 0.3),
+  `trace.answer.strategy` is `closest_passages` and `abstained` is false. Show such an answer as related reading,
+  not as the answer. `refused`: see the next point.
+- When nothing the caller may view supports an answer: `tier: "refused"`, `abstained: true`, `answer` is exactly
   `I couldn't find this in the company knowledge you have access to.`, `citations` is empty,
   `confidence.label` is `none` and `trace.answer.abstain_reason` says why. The wording is the same whether the
   information does not exist or the caller may not see it.
@@ -1091,6 +1098,7 @@ entity_id?: string | null
 question: string
 answer: string
 abstained: boolean
+tier?: string
 question_type: string
 confidence: Confidence
 citations: Citation[]
@@ -1771,6 +1779,7 @@ items: ExplorerItem[]
 question: string
 answer: string
 abstained: boolean
+tier?: string
 question_type: string
 confidence: Confidence
 citations: Citation[]

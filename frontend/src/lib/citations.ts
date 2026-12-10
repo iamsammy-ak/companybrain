@@ -68,7 +68,7 @@ function pushText(out: Segment[], value: string) {
  * Applied to each run after the highlight offsets were used, so the highlight is unaffected.
  */
 export function plainExcerpt(text: string): string {
-  return text.replace(/(^|s)#{1,6}s+/g, '$1')
+  return text.replace(/(^|\s)#{1,6}\s+/g, '$1')
 }
 
 /** Remove all markers, for copying an answer as plain text. */

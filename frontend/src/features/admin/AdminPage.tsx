@@ -156,7 +156,7 @@ function AccessTab() {
   const data = policies.data
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <div className="space-y-5">
         <Card as="section" className="p-4">
           <h2 className="text-sm font-semibold text-fg">Visibility levels</h2>
@@ -195,7 +195,7 @@ function AccessTab() {
         <h2 className="text-sm font-semibold text-fg">Default access by document type</h2>
         <p className="mt-1 text-[13px] leading-relaxed text-fg-3">{data.note}</p>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-[13px]">
+          <table className="w-full min-w-[320px] text-left text-[13px]">
             <caption className="sr-only">Default access by document type</caption>
             <thead className="text-xs text-fg-3">
               <tr className="border-b border-line">

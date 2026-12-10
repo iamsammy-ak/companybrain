@@ -33,7 +33,7 @@ LIGHT_WORDS: frozenset[str] = frozenset(
     put puts get gets got go goes going gone went come comes came coming make makes made let lets
     able allowed possible necessary required require requires need needs needed supposed okay ok
     big bigger biggest large larger small smaller high higher highest low lower lowest
-    kind sort type way thing things stuff lot lots bit
+    kind sort type way thing things stuff lot lots bit amount number
     please thanks hello hi hey
     want wants wanted like know knows give gives gave take takes took taken
     look looks looking ask asks asked wonder according regarding
@@ -299,11 +299,9 @@ def variants(stem: str, known: Callable[[str], bool]) -> frozenset[str]:
         if known(member):
             out.add(member)
     for root in roots(stem):
+        # Another form of the same word. Its synonyms are not followed: an "auditor" is not a "review".
         if root != stem and known(root):
             out.add(root)
-        for member in SYNONYMS.get(root, ()):
-            if known(member):
-                out.add(member)
     return frozenset(out)
 
 

@@ -147,21 +147,47 @@ the API (focus node, depth, type filters) is written so that a graph database co
    types, time expressions ("last month" becomes a date range), superlatives ("our biggest customer" becomes the
    customer with the largest revenue share), labels ("Supplier A" is resolved through the alternatives of a
    recorded decision), and follow-ups that rely on the previous turn of the conversation.
-2. **Retrieval**: BM25 over title, section and passage (k1 = 0.9, b = 0.4), fused with dense similarity when
-   embeddings are on, then metadata boosts (knowledge-graph link to a named entity, document type, department,
-   date range, recency), demotion of superseded versions, at most two passages per document, eight passages kept.
-3. **Composition**: structured handlers answer from records when the question is about a role, an expert, a
+2. **Question terms**: the informative terms of the question are its content words, numbers and multi-word
+   expressions, without the words that only carry grammar or tone ("put", "already", "anyone"). Each term has
+   variants that count as the same term in a document: inflections and derivations ("expanding" and "expansion"),
+   irregular verbs, a small table of general workplace synonyms ("vendor" and "supplier"), expressions ("sign-off"
+   is an approval), numbers written as words ("five thousand" and "5,000") and country names ("Spain" for
+   "another country"). Variants are limited to words that occur in the caller's own index. A term weighs the
+   inverse passage frequency of its most common variant, so rare, topic-carrying words count most. Terms with no
+   variant in any document the caller may view are reported as unknown.
+3. **Retrieval**: BM25 over title, section and passage (k1 = 1.2, b = 0.6), where another form of a word counts
+   in full and a synonym for half; fused with dense similarity when embeddings are on; then metadata boosts
+   (knowledge-graph link to a named entity, document type, department, date range, recency), demotion of
+   superseded versions, at most two passages per document, eight passages kept.
+4. **Composition**: structured handlers answer from records when the question is about a role, an expert, a
    current policy, a decision, a meeting, a history or a set of documents; otherwise sentences are selected from
-   the retrieved passages. Each statement is tied to the span or record it came from.
-4. **Abstention**: if the best passage covers too little of the question, or no single statement covers it, the
-   answer is the fixed sentence "I couldn't find this in the company knowledge you have access to."
-5. **Citation check**: every sentence must end with a marker that points at an existing citation; sentences
-   without one are dropped, and an answer with none left becomes an abstention. The same check is applied to a
+   the retrieved passages. A handler does not take a question that is more specific than its template: "who
+   designs the hardware for Project Alpha" is answered from the passages, not with the lead and the sponsor.
+   Sentences that can hold the kind of answer asked for (a figure for "how much", a name for "who", a rule for
+   "can I") are preferred, and a sentence that covers a term nothing else has covered is preferred over one more
+   sentence about the same terms. Each statement is tied to the span or record it came from.
+5. **The answer gate** decides between three replies, from evidence in the caller's own documents only:
+   - **direct**: one statement, read with its heading and its document's title, holds at least 65% of the
+     question's term weight, or at least 50% when two neighbouring words of the question also stand together
+     in a passage;
+   - **closest passages**: no statement does, but the terms stand together in one place: the best passage and a
+     run of three sentences in it both hold at least 60% of the term weight; or three or more terms that
+     together weigh at least 1.25 times a word no document contains stand in one such run; or half of the term
+     weight is in a passage's title or heading and again in its text. The reply quotes up to three sentences
+     of that one document under a sentence that says they are the closest passages, with confidence 0.3;
+   - **refusal**: otherwise, the fixed sentence "I couldn't find this in the company knowledge you have access
+     to."
+   With embeddings on, the 60% becomes 50% when the passage that shares the question's words is also the nearest
+   one in meaning (cosine similarity of 0.7 or more). Dense similarity is never a reason to refuse.
+6. **Citation check**: every sentence must end with a marker that points at an existing citation; sentences
+   without one are dropped, and an answer with none left becomes a refusal. The same check is applied to a
    model's answer, and a model answer that fails it is replaced by the extractive one.
 
-Thresholds (`MIN_COVERAGE = 0.55`, `MIN_ANSWER_COVERAGE = 0.5`, `STRONG_SENTENCE_COVERAGE = 0.65`) were tuned on
-the development question set in `evals/`. The reported numbers are therefore development-set numbers, not a
-held-out measurement.
+The thresholds are constants in `answer/compose.py` and `retrieval/retrieve.py`. They were tuned on the
+development question set and then adjusted against the first independent set (`evals/questions_heldout1.jsonl`),
+which showed that the earlier gate, built on exact word overlap, refused 20 of 43 documented facts asked in other
+words. Both sets have therefore been seen; the README reports them as such. Several margins are thin: a
+development question that must be refused reaches 58% passage coverage against the 60% bar.
 
 ## Insights
 
@@ -216,9 +242,15 @@ Sync runs on demand. A sync frequency can be stored, and the API says that it is
 
 - Extractive answers quote the sentences that match the question best. For a question whose answer is not stated
   in one place, the quoted sentences can be related without answering it.
-- With local embeddings on, the ranking uses meaning as well as words, but the decision to answer stays lexical:
-  a paraphrase that shares too few words with its source is refused rather than guessed. Dense similarity did not
-  separate answerable from unanswerable questions well enough on the development set to be used as a gate.
+- The decision to answer is lexical. Word forms, the synonym table and number spellings cover common rewordings;
+  a question that shares no informative word with its source is refused, and the synonym table is general
+  English, so the vocabulary of a particular trade is not in it.
+- The same matching can go wrong in the other direction: a question about something the documents do not cover,
+  asked in words they use for something else, can get quoted sentences that are related and do not answer it.
+  Suffix stripping has false friends ("station" and "state").
+- With local embeddings on, the ranking uses meaning as well as words. Dense similarity did not separate
+  answerable from unanswerable questions well enough to decide on its own, so it only lowers the bar for the
+  closest-passages tier when it agrees with the words.
 - Entity linking covers the directory. A person or organisation that is not in the directory is listed as an
   unlinked mention and does not become a graph node.
 - Conversations store the answers as given. If someone later loses access to a document, earlier answers in

@@ -7,8 +7,10 @@ what the caller may see:
   policy), each cited to the passage the record came from, or to the record itself when no passage exists;
 * **quoted sentences** from the retrieved passages, chosen by how much of the question they cover.
 
-Every statement carries at least one citation; a statement that cannot be cited is not emitted. When the evidence is
-weak (:data:`MIN_COVERAGE`, tuned on the development question set) the answer is the abstention sentence.
+Every statement carries at least one citation; a statement that cannot be cited is not emitted. The extractive path
+ends in one of three replies: a direct answer, the labelled "closest passages" (a passage is about the subject but no
+statement answers the question), or the refusal sentence when the question's informative terms do not occur together
+in anything the caller may see.
 """
 
 from __future__ import annotations
@@ -30,9 +32,10 @@ from .citations import ABSTAIN, CitationBook
 if TYPE_CHECKING:
     from ..runtime import Brain
 
-# The three thresholds below were tuned on the development question set (evals/questions_dev.jsonl); they are
-# not a held-out result. "Share" is the idf-weighted share of the question's content terms.
-#: Minimum share that the best passage must contain (below: abstain).
+# The thresholds below were tuned on the development question set (evals/questions_dev.jsonl) and adjusted against
+# the first independent set (evals/questions_heldout1.jsonl); both sets have been seen. "Share" is the idf-weighted
+# share of the question's informative terms, each counted in any of its forms (see retrieval/lexicon.py).
+#: Minimum share that the best passage must contain for a structured handler to answer from it.
 MIN_COVERAGE = 0.55
 #: Minimum share that the best single sentence must contain, counting its section heading in full and its
 #: document's title for half, when a phrase of the question also occurs in the evidence.
@@ -50,6 +53,9 @@ MIN_TOGETHER_MASS = 1.25
 #: heading and title, must contain for the "closest passages" tier: the question's terms stand together in one
 #: place, but no sentence states the answer.
 MIN_CLOSEST_COVERAGE = 0.6
+#: A third way into that tier: at least this share of the question's term weight stands in the title or heading
+#: of one passage and again in its text, so the passage is about the subject of the question.
+MIN_ABOUT_COVERAGE = 0.5
 #: With local embeddings active, how much lower that share may be when the same passage is also the nearest one
 #: in meaning. Dense similarity only ever supports answering; it is never a reason to refuse.
 DENSE_RELIEF = 0.1
@@ -400,7 +406,9 @@ class Composer:
         best_window_doc = ""
         best_mass = 0.0      # most information of the question found together in one such run (see below)
         best_mass_doc = ""
-        unit = r.index.idf_of(0) or 1.0  # the weight of a word that occurs in no passage: one "rare word"
+        best_about = 0.0     # largest share of the question that a passage's title and heading say it is about
+        best_about_doc = ""
+        unit =r.index.idf_of(0) or 1.0  # the weight of a word that occurs in no passage: one "rare word"
         for rank, passage in enumerate(passages):
             chunk = passage.chunk
             title_terms = content_terms(passage.doc["title"])
@@ -408,6 +416,11 @@ class Composer:
             spans = statement_spans(chunk["text"])
             term_sets = [content_terms(chunk["text"][s:e]) for s, e in spans]
             context = r.present(section_terms | title_terms)
+            # What a passage is about is in its title and heading. Terms of the question that stand there and
+            # in the text below make the passage topical, even when the question says the rest in other words.
+            about = coverage_of(r.query_terms, context & r.present(frozenset().union(*term_sets)))
+            if about > best_about:
+                best_about, best_about_doc = about, passage.doc["id"]
             for i, (start, end) in enumerate(spans):
                 sentence = chunk["text"][start:end].strip()
                 words = len(sentence.split())
@@ -458,7 +471,7 @@ class Composer:
             return None
         self.evidence = {"best_sentence_coverage": round(best_anchored, 3), "phrase_matches": r.phrase_hits,
                          "window_coverage": round(best_window, 3), "passage_coverage": round(r.coverage, 3),
-                         "terms_together": round(best_mass, 2),
+                         "terms_together": round(best_mass, 2), "heading_coverage": round(best_about, 3),
                          "answer_type": kind}
         tier = "direct"
         if document_ids is None:
@@ -475,11 +488,15 @@ class Composer:
                 # The question used words the documents do not, so its share is low; but three or more of its
                 # informative terms stand together in one place, which a passage on another subject would not.
                 tier, best_window_doc = "closest", best_mass_doc
+            elif best_about >= MIN_ABOUT_COVERAGE:
+                # A short question whose subject is the subject of a passage ("where is a bicycle kept" against
+                # a section headed "Bicycle storage"), with the rest said in words the passage does not use.
+                tier, best_window_doc = "closest", best_about_doc
             else:
                 self.weak = (f"No statement covers the question: the best sentence covers {best_anchored:.0%} of "
                              f"its informative terms and the best passage {r.coverage:.0%}.")
                 return None
-        self.evidence["tier"] = tier
+        self.evidence["tier"] = CLOSEST_STRATEGY if tier == "closest" else tier
         candidates.sort(key=lambda c: (-c[0], c[2], c[3]))
         best_score, best_cover = candidates[0][0], candidates[0][1]
         first = candidates[0]
@@ -537,7 +554,8 @@ class Composer:
             statements.insert(0, Statement([Segment(CLOSEST_LEAD, cites)], bullet=False))
             return Draft(strategy=CLOSEST_STRATEGY, statements=statements, confidence=CLOSEST_CONFIDENCE,
                          basis=f"No sentence states the answer directly. The quoted passages are the closest ones "
-                               f"you have access to: together with their headings they contain {best_window:.0%} "
+                               f"you have access to: together with their headings they contain "
+                               f"{max(best_window, best_about):.0%} "
                                "of the question's informative terms.",
                          notes=["Closest passages, not a direct answer."])
         confidence = min(0.85, 0.3 + 0.55 * min(1.0, best_cover))
@@ -636,8 +654,9 @@ class Composer:
                 return Draft(strategy="structured:person", statements=statements, confidence=0.75,
                              basis="Directory record.", people=[person["id"]])
 
+        # The owner of a document answers "who owns / wrote / maintains X", not "which step is X responsible for".
         if re.search(r"\bown(?:s|er|ed)?\b|\bauthor\b|\bwrote\b|\bwritten\b|responsible for\b|maintains?\b", q) \
-                and self.r.passages and self.r.coverage >= MIN_COVERAGE:
+                and self.answer_type() == "person" and self.r.passages and self.r.coverage >= MIN_COVERAGE:
             doc = self.r.passages[0].doc
             if doc.get("owner_id") in records.employees:
                 claim = f"{self.person_label(doc['owner_id'])} is the owner of **{doc['title']}**"

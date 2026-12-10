@@ -135,14 +135,16 @@ def analyse_query(index: SearchIndex, question: str, extra: list[str] | None = N
     weights: dict[str, float] = {}
     variants: dict[str, frozenset[str]] = {}
     consumed: set[str] = set()
+    rest = folded  # the question without its multi-word expressions ("two-factor" is not the number two)
     for (start, end), stems in lexicon.phrase_variants(question):
         words = tokenize(folded[start:end], stopwords=False)
         consumed.update(words)
         key = " ".join(words)
         variants[key] = frozenset(s for s in stems | set(words) if known(s)) or frozenset({key})
-    numbers = lexicon.number_tokens(question)
+        rest = rest[:start] + " " * (end - start) + rest[end:]
+    numbers = lexicon.number_tokens(rest)
     if numbers:
-        consumed.update(light_stem(word) for word in lexicon.number_words(question))
+        consumed.update(light_stem(word) for word in lexicon.number_words(rest))
     tokens = [t for t in tokenize(question) if t not in consumed] + numbers \
         + [light_stem(t) for t in (extra or [])]
     for token in tokens:

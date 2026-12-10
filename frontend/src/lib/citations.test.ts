@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { citedNumbers, expandMarker, groupNumbers, highlightRuns, splitCitations, stripCitations } from './citations'
+import { citedNumbers, expandMarker, groupNumbers, highlightRuns, plainExcerpt, splitCitations, stripCitations } from './citations'
 
 describe('citation markers', () => {
   it('expands lists and ranges', () => {
@@ -65,5 +65,10 @@ describe('highlightRuns', () => {
       { text: 'cd', hit: true },
       { text: 'ef', hit: true },
     ])
+  })
+
+  it('drops heading markers from an excerpt and nothing else', () => {
+    expect(plainExcerpt('## Purpose This policy applies. ### Remote days Up to 3.')).toBe('Purpose This policy applies. Remote days Up to 3.')
+    expect(plainExcerpt('Issue #12 costs EUR 4,000 (C# service).')).toBe('Issue #12 costs EUR 4,000 (C# service).')
   })
 })
