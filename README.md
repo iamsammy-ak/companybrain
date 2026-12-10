@@ -45,7 +45,7 @@ Ask **"What were the main issues in last month's finance meeting?"** as the CFO 
 same thing as an engineer and you get "I couldn't find this in the company knowledge you have access to." The
 wording does not reveal whether the meeting exists.
 
-| | |
+| What sets it apart | How |
 |---|---|
 | **It runs on a laptop with no API key** | Without a language model, answers are extractive: they quote the source and say so. A model can be connected later; its answers go through the same citation check. |
 | **Permissions are applied before the search, not after it** | The index a question runs against is built only from documents the caller may view, so a hidden document cannot influence an answer, a count, the graph or an insight. |
