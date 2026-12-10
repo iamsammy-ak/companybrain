@@ -26,15 +26,18 @@ from companybrain.answer.compose import (
 from companybrain.answer.service import ask
 from companybrain.evalkit.runner import evaluate, kind_of, tier_of, write_results
 from companybrain.knowledge.view import Records
-from companybrain.retrieval.retrieve import retrieve
+from companybrain.retrieval import lexicon
+from companybrain.retrieval.retrieve import question_pairs, retrieve
 from companybrain.retrieval.understand import understand
 from companybrain.runtime import Brain
+from companybrain.textproc.text import light_stem, tokenize
 
 from .conftest import (
     ADMIN,
     CFO,
     COMPANY,
     EMPLOYEE,
+    HR_HEAD,
     PROCUREMENT_HEAD,
     RESTRICTED_FOR_EMPLOYEE,
     client_for,
@@ -182,6 +185,163 @@ def test_the_gate_follows_the_documents_not_the_phrasing(brain: Brain) -> None:
         assert_grounded(brain, answer)
     # A subject no document is about stays refused, however the question is put.
     assert ask(brain, employee, "Where is a scooter kept during the day?", persist=False)["abstained"]
+
+
+# ---------------------------------------------------------------------------------------------- calibration
+PAYROLL = "doc_payroll_summary_and_salary_review"
+
+
+@pytest.mark.parametrize(("question", "time"), [
+    ("What is the engineering salary budget for next year?", {"next", "year"}),
+    ("What did we spend on travel last quarter?", {"last", "quarter"}),
+    ("How many people join this month?", {"this", "month"}),
+    ("How many remote days are allowed per week?", {"per", "week"}),
+    ("What is the forecast for the coming fiscal year?", {"coming", "fiscal", "year"}),
+    ("What is the yearly licence fee?", {"yearly"}),
+    ("Can I work from Spain for a month?", set()),
+    ("Which day is the team anchor day?", set()),
+    ("What happens on working day 6 of the close?", set()),
+])
+def test_a_generic_time_phrase_is_not_part_of_what_a_question_is_about(question: str, time: set[str]) -> None:
+    assert lexicon.time_terms(question) == {light_stem(word) for word in time}
+    pairs = question_pairs(question, dict.fromkeys(tokenize(question), 1.0))
+    assert all(not (set(pair) & lexicon.time_terms(question)) for pair in pairs)
+    assert pairs or len(tokenize(question)) - len(time) < 2, "other neighbouring terms are still phrases"
+
+
+@pytest.mark.parametrize("question", [
+    "What is the engineering salary budget for next year?",
+    "What is the engineering salary budget for the coming year?",
+    "What was the salary budget last quarter?",
+    "What is the salary review budget this year?",
+])
+def test_a_time_phrase_found_in_a_document_does_not_make_a_direct_answer(shared_brain: Brain, question: str) -> None:
+    """ "Next year" stands in documents on any subject; sharing it with the question lowers no bar."""
+    answer = answer_as(shared_brain, EMPLOYEE, question)
+    assert tier_of(answer) != "direct" and answer["confidence"]["label"] in ("low", "none")
+    time = lexicon.time_terms(question)
+    assert all(not (set(phrase.split()) & time) for phrase in evidence(answer).get("phrase_matches", []))
+    assert leaks({"answer": answer["answer"], "citations": answer["citations"]}) == []
+
+
+@pytest.mark.parametrize("question", [
+    "What is in the payroll summary?",
+    "Tell me about payroll.",
+    "What about salaries?",
+    "What is the budget?",
+    "What is the budget for next year?",
+    "What happened last quarter?",
+])
+def test_one_word_that_documents_only_mention_is_not_a_direct_answer(shared_brain: Brain, question: str) -> None:
+    """A question that comes down to one word is not answered by collecting the sentences that contain it."""
+    answer = answer_as(shared_brain, EMPLOYEE, question)
+    assert tier_of(answer) in ("closest_passages", "refused")
+    assert answer["confidence"]["label"] in ("low", "none") and answer["confidence"]["score"] <= CLOSEST_CONFIDENCE
+    assert len(cited(answer)) <= 1, "never an assembly of sentences from several documents"
+
+
+def test_one_word_is_answered_from_the_document_that_is_about_it(shared_brain: Brain) -> None:
+    answer = answer_as(shared_brain, EMPLOYEE, "Tell me about onboarding.")
+    assert tier_of(answer) == "direct" and cited(answer) == {"doc_hr_onboarding_guide"}
+    assert evidence(answer)["heading_coverage"] == 1.0
+    assert_grounded(shared_brain, answer)
+
+
+@pytest.mark.parametrize("question", [
+    "What is the salary budget?",
+    "What is the salary review budget?",
+    "What is the engineering salary budget?",
+])
+def test_common_words_shared_with_a_sentence_on_another_subject_are_not_a_direct_answer(shared_brain: Brain,
+                                                                                        question: str) -> None:
+    """The employee cannot open the payroll record; "salary" and "budget" in a business case are not its answer."""
+    answer = answer_as(shared_brain, EMPLOYEE, question)
+    assert tier_of(answer) != "direct" and answer["confidence"]["label"] in ("low", "none")
+    assert evidence(answer)["phrase_matches"] == []
+    assert leaks({"answer": answer["answer"], "citations": answer["citations"], "trace": answer["trace"]}) == []
+    allowed = answer_as(shared_brain, HR_HEAD, question)
+    assert tier_of(allowed) == "direct" and PAYROLL in cited(allowed)
+
+
+@pytest.mark.parametrize("question", [
+    "What is in the payroll summary?",
+    "What does the payroll summary say about engineering?",
+    "Find the payroll summary.",
+    "Summarize the payroll summary.",
+    "Who owns the payroll summary?",
+    "What does the Helvetia agreement say about payment?",
+    "What is in the credit risk memo?",
+    "What does the sabbatical register list?",
+])
+def test_a_named_document_the_caller_cannot_open_is_never_answered_directly(shared_brain: Brain,
+                                                                            question: str) -> None:
+    answer = answer_as(shared_brain, EMPLOYEE, question)
+    assert tier_of(answer) != "direct" and answer["confidence"]["label"] in ("low", "none")
+    assert leaks({"answer": answer["answer"], "citations": answer["citations"], "related": answer["related"],
+                  "trace": answer["trace"]}) == []
+
+
+@pytest.mark.parametrize(("user", "question", "source"), [
+    (HR_HEAD, "What is in the payroll summary?", PAYROLL),
+    (HR_HEAD, "Who owns the payroll summary?", PAYROLL),
+    (HR_HEAD, "Summarize the payroll summary.", PAYROLL),
+    (EMPLOYEE, "What is in the expansion business case?", "doc_european_expansion_business_case"),
+    (EMPLOYEE, "What does the onboarding guide say about the first week?", "doc_hr_onboarding_guide"),
+    (EMPLOYEE, "Who wrote the expense policy?", "doc_expense_policy"),
+])
+def test_a_named_document_the_caller_can_open_is_answered_from_that_document(shared_brain: Brain, user: str,
+                                                                             question: str, source: str) -> None:
+    answer = answer_as(shared_brain, user, question)
+    assert tier_of(answer) == "direct" and cited(answer) == {source}
+    assert_grounded(shared_brain, answer)
+
+
+def test_naming_a_document_is_decided_from_the_callers_own_index(brain: Brain) -> None:
+    """The answer to "what is in the X register" is the same whether or not an X register exists out of sight."""
+    employee = who(brain, EMPLOYEE)
+    questions = ("What is in the sabbatical register?", "Find the sabbatical register.",
+                 "Who owns the sabbatical register?")
+
+    def seen() -> list[tuple[Any, ...]]:
+        answers = [ask(brain, employee, question, persist=False) for question in questions]
+        return [(a["answer"], a["tier"], a["confidence"], a["citations"], a["trace"]["answer"],
+                 a["trace"]["retrieval"]["unknown_terms"]) for a in answers]
+
+    before = seen()
+    admin = client_for(brain, ADMIN)
+    hidden = upload(admin, "sabbatical-register.txt",
+                    b"# Sabbatical Register\n\nThree sabbaticals are approved for the coming year. The longest one "
+                    b"lasts five months and starts in September.\n", visibility="restricted")
+    assert hidden["status"] == "ready", hidden
+    assert seen() == before, "a document the caller cannot open changes nothing in what the caller is told"
+    assert all(tier != "direct" for _answer, tier, *_rest in before)
+    # Once a document of that name is one the caller may open, the question is answered from it.
+    shared = upload(admin, "sabbatical-register-summary.txt",
+                    b"# Sabbatical Register\n\nThe sabbatical register is kept by HR. An entry needs the approval of "
+                    b"the department manager six months ahead.\n", visibility="company")
+    assert shared["status"] == "ready", shared
+    answer = ask(brain, employee, questions[0], persist=False)
+    assert tier_of(answer) == "direct" and cited(answer) == {shared["document_id"]}
+    assert "five months" not in str(answer)
+
+
+def test_high_confidence_needs_more_than_one_shared_word(shared_brain: Brain) -> None:
+    """High confidence: several terms of the question in the statement, or a title or heading about the subject."""
+    questions = ["Tell me about onboarding.", "What is the budget?", "What is in the payroll summary?",
+                 "What about salaries?", "What is the salary budget?", "What is a buddy?",
+                 "What are the core hours?", "How many remote days per week are allowed?",
+                 "What is in the expansion business case?", "What is the hotel limit per night for business travel?"]
+    high = 0
+    for question in questions:
+        composer = composer_for(shared_brain, EMPLOYEE, question)
+        answer = answer_as(shared_brain, EMPLOYEE, question)
+        if answer["confidence"]["label"] != "high":
+            continue
+        high += 1
+        topic = set(composer.topic_terms())
+        titled = composer.titled_documents(topic) if len(topic) < 2 else set()
+        assert len(topic) >= 2 or cited(answer) <= titled, question
+    assert high >= 3
 
 
 # ---------------------------------------------------------------------------------------------- permissions

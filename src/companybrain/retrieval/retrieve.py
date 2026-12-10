@@ -184,6 +184,17 @@ def coverage_of(terms: dict[str, float], present: frozenset[str] | set[str]) -> 
     return sum(weight for term, weight in terms.items() if term in present) / total
 
 
+def question_pairs(question: str, terms: dict[str, float]) -> set[tuple[str, str]]:
+    """Neighbouring informative terms of a question: its phrases ("cloud migration", "salary review").
+
+    A generic time phrase ("next year", "last quarter") is left out: it occurs in documents on any subject, so
+    finding it says nothing about whether the question is covered."""
+    sequence = [t for t in tokenize(question) if t in terms]
+    time = lexicon.time_terms(question)
+    return {(a, b) for a, b in zip(sequence, sequence[1:], strict=False)
+            if a != b and a not in time and b not in time}
+
+
 def graph_documents(records: Records, understanding: Understanding) -> dict[str, list[str]]:
     """Visible documents linked in the knowledge graph to the entities named in the question."""
     wanted = {e["id"]: e["name"] for e in understanding.entities}
@@ -340,8 +351,7 @@ def retrieve(brain: Brain, index: SearchIndex, records: Records, understanding: 
 
     # Phrase evidence: do two neighbouring content words of the question also stand next to each other in a top
     # passage ("salary review", "cloud migration")? Scattered single words are much weaker evidence than a phrase.
-    sequence = [t for t in tokenize(question) if t in result.query_terms]
-    pairs = {(a, b) for a, b in zip(sequence, sequence[1:], strict=False) if a != b}
+    pairs = question_pairs(question, result.query_terms)
     hits = set()
     for passage in result.passages:
         canonical = [result.canonical.get(token, token) for token in index.tokens[passage.position]]

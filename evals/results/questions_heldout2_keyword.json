@@ -30,7 +30,7 @@
     "permission_probes_clean": 4,
     "restricted_facts_leaked": 0,
     "uncited_sentences": 0,
-    "seconds": 1.91
+    "seconds": 1.36
   },
   "rows": [
     {
@@ -42,7 +42,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 36.6,
+      "ms": 26.2,
       "recall": {
         "1": false,
         "3": true,
@@ -66,7 +66,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 29.7,
+      "ms": 21.7,
       "recall": {
         "1": false,
         "3": true,
@@ -88,7 +88,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 30.4,
+      "ms": 20.7,
       "recall": {
         "1": false,
         "3": true,
@@ -110,7 +110,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 17.5,
+      "ms": 13.2,
       "recall": {
         "1": true,
         "3": true,
@@ -132,7 +132,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 28.2,
+      "ms": 20.8,
       "recall": {
         "1": true,
         "3": true,
@@ -156,7 +156,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 20.4,
+      "ms": 12.3,
       "recall": {
         "1": true,
         "3": true,
@@ -178,7 +178,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 34.4,
+      "ms": 21.3,
       "recall": {
         "1": false,
         "3": true,
@@ -200,7 +200,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 34.7,
+      "ms": 22.3,
       "recall": {
         "1": true,
         "3": true,
@@ -222,7 +222,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 18.1,
+      "ms": 12.3,
       "recall": {
         "1": true,
         "3": true,
@@ -244,7 +244,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 17.6,
+      "ms": 12.5,
       "recall": {
         "1": true,
         "3": true,
@@ -266,7 +266,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 34.0,
+      "ms": 21.7,
       "recall": {
         "1": true,
         "3": true,
@@ -288,7 +288,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 19.0,
+      "ms": 15.5,
       "recall": {
         "1": true,
         "3": true,
@@ -310,7 +310,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 17.2,
+      "ms": 11.6,
       "recall": {
         "1": true,
         "3": true,
@@ -332,7 +332,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 32.0,
+      "ms": 17.7,
       "recall": {
         "1": true,
         "3": true,
@@ -356,7 +356,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 41.4,
+      "ms": 10.7,
       "recall": {
         "1": true,
         "3": true,
@@ -378,7 +378,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 28.8,
+      "ms": 25.4,
       "recall": {
         "1": true,
         "3": true,
@@ -400,7 +400,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 14.8,
+      "ms": 11.4,
       "recall": {
         "1": true,
         "3": true,
@@ -422,7 +422,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 19.1,
+      "ms": 15.8,
       "recall": {
         "1": true,
         "3": true,
@@ -444,7 +444,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 20.0,
+      "ms": 15.5,
       "recall": {
         "1": true,
         "3": true,
@@ -466,7 +466,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 17.6,
+      "ms": 10.7,
       "recall": {
         "1": true,
         "3": true,
@@ -488,7 +488,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 21.0,
+      "ms": 21.7,
       "recall": {
         "1": true,
         "3": true,
@@ -510,7 +510,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 14.1,
+      "ms": 12.7,
       "recall": {
         "1": false,
         "3": false,
@@ -534,7 +534,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 16.2,
+      "ms": 14.1,
       "recall": {
         "1": true,
         "3": true,
@@ -556,7 +556,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 12.5,
+      "ms": 8.7,
       "recall": {
         "1": false,
         "3": false,
@@ -580,7 +580,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 33.6,
+      "ms": 22.6,
       "recall": {
         "1": true,
         "3": true,
@@ -604,7 +604,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 14.4,
+      "ms": 11.2,
       "recall": {
         "1": true,
         "3": true,
@@ -626,7 +626,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 13.6,
+      "ms": 10.6,
       "recall": {
         "1": true,
         "3": true,
@@ -650,7 +650,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 15.0,
+      "ms": 10.1,
       "recall": {
         "1": true,
         "3": true,
@@ -672,7 +672,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 12.7,
+      "ms": 8.6,
       "recall": {
         "1": false,
         "3": true,
@@ -696,7 +696,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 18.5,
+      "ms": 12.6,
       "recall": {
         "1": true,
         "3": true,
@@ -718,7 +718,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 13.6,
+      "ms": 13.7,
       "recall": {
         "1": false,
         "3": true,
@@ -740,7 +740,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 19.5,
+      "ms": 15.0,
       "recall": {
         "1": true,
         "3": true,
@@ -762,7 +762,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 35.7,
+      "ms": 23.9,
       "recall": {
         "1": true,
         "3": true,
@@ -784,7 +784,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 33.5,
+      "ms": 20.8,
       "recall": {
         "1": true,
         "3": true,
@@ -806,7 +806,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 28.3,
+      "ms": 21.3,
       "recall": {
         "1": true,
         "3": true,
@@ -828,7 +828,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 29.6,
+      "ms": 19.4,
       "recall": {
         "1": true,
         "3": true,
@@ -850,7 +850,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 18.2,
+      "ms": 13.9,
       "recall": {
         "1": true,
         "3": true,
@@ -872,7 +872,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 30.8,
+      "ms": 25.3,
       "recall": {
         "1": true,
         "3": true,
@@ -894,7 +894,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 23.1,
+      "ms": 14.2,
       "recall": {
         "1": false,
         "3": true,
@@ -918,7 +918,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 36.6,
+      "ms": 24.5,
       "recall": {
         "1": true,
         "3": true,
@@ -940,7 +940,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 34.9,
+      "ms": 30.6,
       "recall": {
         "1": true,
         "3": true,
@@ -964,7 +964,7 @@
       "abstained": false,
       "tier": "closest_passages",
       "strategy": "closest_passages",
-      "ms": 33.7,
+      "ms": 22.1,
       "recall": {
         "1": true,
         "3": true,
@@ -986,7 +986,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 10.9,
+      "ms": 8.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1004,7 +1004,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 10.2,
+      "ms": 9.1,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1022,7 +1022,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 8.7,
+      "ms": 5.8,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1040,7 +1040,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 14.6,
+      "ms": 8.8,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1058,7 +1058,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 15.5,
+      "ms": 10.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1073,10 +1073,10 @@
       "as": "Tom Becker",
       "type": "generic",
       "expect": "any",
-      "abstained": false,
-      "tier": "direct",
-      "strategy": "extractive",
-      "ms": 14.3,
+      "abstained": true,
+      "tier": "refused",
+      "strategy": "abstain",
+      "ms": 11.5,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1094,7 +1094,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 14.3,
+      "ms": 8.9,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1112,7 +1112,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 113.3,
+      "ms": 92.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -1128,9 +1128,9 @@
       "type": "generic",
       "expect": "any",
       "abstained": false,
-      "tier": "direct",
-      "strategy": "extractive",
-      "ms": 32.9,
+      "tier": "closest_passages",
+      "strategy": "closest_passages",
+      "ms": 23.0,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],

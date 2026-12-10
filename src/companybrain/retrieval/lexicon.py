@@ -249,6 +249,31 @@ PHRASES: tuple[tuple[re.Pattern[str], frozenset[str]], ...] = tuple(
 LIGHT_STEMS: frozenset[str] = frozenset(light_stem(w) for w in LIGHT_WORDS) | LIGHT_WORDS
 
 
+#: Words of time. They place a question or a document in time without naming its subject.
+TIME_WORDS: frozenset[str] = _stems(
+    """next last this previous prior past coming upcoming following current recent every each first second third
+    fourth year quarter month week day annual annually yearly quarterly monthly weekly daily fiscal financial
+    period today tomorrow yesterday""")
+
+
+#: A generic time phrase: a word that points at a period and the period ("next year", "last quarter", "this
+#: month", "the first week", "per year", "year to date"). Such a phrase stands in documents on every subject.
+_TIME_PHRASE = re.compile(
+    r"\b(?:(?:next|last|this|previous|prior|past|coming|upcoming|following|current|first|second|third|fourth|"
+    r"every|each|per)\s+(?:(?:fiscal|financial|calendar|business)\s+)?"
+    r"(?:year|quarter|month|week)s?|(?:year|quarter|month|week)\s+to\s+date|"
+    r"(?:annual|year|quarter|month|week)ly|today|tomorrow|yesterday|nowadays)\b")
+
+
+def time_terms(question: str) -> frozenset[str]:
+    """Stems of the question that belong to a generic time phrase ("next year": ``next`` and ``year``).
+
+    They are matched and ranked like any other term, but they do not say what the question is about: a
+    statement is not an answer because it shares "next year" with the question."""
+    return frozenset(light_stem(word) for match in _TIME_PHRASE.finditer(fold(question))
+                     for word in match.group(0).split())
+
+
 def roots(stem: str) -> set[str]:
     """Candidate roots of a stem after removing one derivational suffix (``quotation`` gives ``quot``)."""
     found = {stem}

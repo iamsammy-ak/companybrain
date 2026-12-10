@@ -109,6 +109,8 @@ export interface TraceRetrieval {
   evidence_coverage?: number
   matched_terms?: string[]
   missing_terms?: string[]
+  /** Terms that no passage this user may open contains in any form. */
+  unknown_terms?: string[]
   phrase_matches?: string[]
   boosts?: string[]
   top_passages?: { document_id: string; title: string; section?: string | null; score: number; reasons?: string[]; superseded?: boolean; cited?: boolean }[]

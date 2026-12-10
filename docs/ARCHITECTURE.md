@@ -177,6 +177,14 @@ the API (focus node, depth, type filters) is written so that a graph database co
      of that one document under a sentence that says they are the closest passages, with confidence 0.3;
    - **refusal**: otherwise, the fixed sentence "I couldn't find this in the company knowledge you have access
      to."
+   Three limits keep scattered mentions from passing as an answer. Words of a generic time phrase ("next year",
+   "this quarter") are ranked like any other word but do not count towards covering the question. A question that
+   names a document ("the payroll summary", "the Helvetia agreement") is answered directly only from documents
+   in the caller's own index whose title or heading carries that name; hidden documents are never consulted, so
+   the reply is the same whether or not one exists. And when one informative term is all that is left of a
+   question, it is answered only if some passage has that term as its subject; mentions in one or two documents
+   are offered as closest passages, mentions scattered over more are refused. A direct answer whose best sentence
+   shares a single term with the question is capped below "high" confidence.
    With embeddings on, the 60% becomes 50% when the passage that shares the question's words is also the nearest
    one in meaning (cosine similarity of 0.7 or more). Dense similarity is never a reason to refuse.
 6. **Citation check**: every sentence must end with a marker that points at an existing citation; sentences

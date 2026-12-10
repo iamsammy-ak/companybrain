@@ -227,6 +227,12 @@ export function HowAnswered({ answer }: { answer: Answer }) {
                   <Terms items={retrieval.missing_terms} tone="warn" />
                 </Row>
               )}
+              {retrieval.unknown_terms && retrieval.unknown_terms.length > 0 && (
+                <Row label="In no document">
+                  <Terms items={retrieval.unknown_terms} tone="warn" />
+                  <span className="mt-1 block text-xs text-fg-3">No passage you may open contains these words in any form.</span>
+                </Row>
+              )}
               {retrieval.boosts && retrieval.boosts.length > 0 && <Row label="Ranking boosts">{retrieval.boosts.join('; ')}</Row>}
             </dl>
           </div>

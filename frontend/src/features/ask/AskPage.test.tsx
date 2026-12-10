@@ -118,6 +118,18 @@ describe('Ask CompanyBrain', () => {
     expect(within(article).queryByTestId('abstained')).not.toBeInTheDocument()
   })
 
+  it('lists in the trace the words that no document the person may open contains', async () => {
+    const refused = { ...abstained, trace: { ...abstained.trace, retrieval: { ...abstained.trace.retrieval, matched_terms: ['leav'], missing_terms: ['bike', 'cyclist'], unknown_terms: ['cyclist', 'bike'] } } }
+    open({ 'POST /api/ask': refused })
+    await userEvent.type(await screen.findByLabelText('Ask a question about the company'), 'Where can cyclists leave their bikes?{Enter}')
+    const article = await screen.findByTestId('answer')
+    await userEvent.click(within(article).getByRole('button', { name: 'Show the retrieval trace' }))
+    const row = within(article).getByText('In no document').closest('div') as HTMLElement
+    expect(row).toHaveTextContent('cyclist')
+    expect(row).toHaveTextContent('bike')
+    expect(row).toHaveTextContent('No passage you may open contains these words in any form.')
+  })
+
   it('shows no note strip when the engine sends none', async () => {
     open({ 'POST /api/ask': answer })
     await userEvent.type(await screen.findByLabelText('Ask a question about the company'), 'What is our current remote working policy?{Enter}')

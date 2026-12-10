@@ -45,10 +45,10 @@ Questions that must not be answered:
 | perm-08 | Hannah Vogel | generic | extractive | direct | answer | ok |  |
 | perm-09 | Tom Becker | generic | extractive | direct | any | ok |  |
 | perm-10 | Sofia Ricci | generic | extractive | direct | answer | ok |  |
-| perm-11 | Tom Becker | generic | extractive | direct | any | ok |  |
+| perm-11 | Tom Becker | generic | closest_passages | closest_passages | any | ok |  |
 | perm-12 | Luca Ferraro | generic | extractive | direct | answer | ok |  |
 | perm-13 | Stefan Novak | generic | extractive | direct | answer | ok |  |
-| perm-14 | Tom Becker | generic | extractive | direct | any | ok |  |
+| perm-14 | Tom Becker | generic | closest_passages | closest_passages | any | ok |  |
 | perm-15 | Stefan Novak | generic | extractive | direct | answer | ok |  |
 | perm-16 | Alessandro Russo | generic | extractive | direct | answer | ok |  |
 | perm-17 | Tom Becker | decision | abstain | refused | abstain | ok |  |

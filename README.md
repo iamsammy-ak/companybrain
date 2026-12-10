@@ -212,7 +212,10 @@ An answer is one of three things. A **direct answer** quotes statements that cov
 does but a passage the person may open is about the subject, the reply is the **closest passages**: up to three
 quoted sentences under the line "I couldn't find a direct statement of this; these are the closest passages you
 have access to", with low confidence. When the informative words of the question occur in nothing the person may
-open, the reply is the fixed **refusal**.
+open, the reply is the fixed **refusal**. Scattered mentions are not an answer: words of time ("next year") do
+not count towards covering a question, a question that names a document ("the payroll summary") is answered
+directly only from a document the person may open that carries that name, and a single shared common word never
+gives a direct or high-confidence answer.
 
 **Development set** (`evals/questions_dev.jsonl`, 87 questions: 70 answerable, 14 that must be refused, 3
 permission probes). These are development-set figures: the rules and thresholds were tuned on these questions,
@@ -243,12 +246,14 @@ seen: its results were used to change the system, so the 97.7% is no longer an i
 set should be expected to score lower.
 
 Second independent set (`evals/questions_heldout2.jsonl`, 51 questions, written before the fixes were finished
-and kept out of the repository until they were; scored once, with nothing changed afterwards), keyword engine:
+and kept out of the repository until they were), keyword engine:
 the gold document is in the top 3 for 95.2% of the 42 answerable questions, and the answer contains the expected
 fact for 32 of 42 (76.2%: 27 direct answers and 5 in the closest-passages tier). Six answers quoted related
 passages without the fact and 4 documented facts were wrongly refused. All 5 unanswerable questions were refused
-and the 4 permission probes leaked nothing. This is the figure to quote for wording the rules have never seen;
-results are in `evals/results/questions_heldout2_keyword.md`.
+and the 4 permission probes leaked nothing. The set was scored once; the scattered-mentions rule above was then
+added because of a different question found while testing the app in a browser, not because of this set's
+results, and a second run gave the same figures. This is the figure to quote for wording the rules have never
+seen; results are in `evals/results/questions_heldout2_keyword.md`.
 
 Results are in `evals/results/` (`questions_heldout1_keyword_initial` is the run before the fixes,
 `questions_heldout1_keyword_after` the run after them).

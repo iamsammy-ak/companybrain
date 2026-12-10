@@ -23,9 +23,18 @@ from ..knowledge.people import expertise_search
 from ..knowledge.view import Records
 from ..pipeline import intelligence
 from ..pipeline.classify import DOC_TYPES
-from ..retrieval.retrieve import OLD_VERSION, Retrieval, coverage_of
+from ..retrieval import lexicon
+from ..retrieval.retrieve import OLD_VERSION, Retrieval, coverage_of, question_pairs
 from ..retrieval.understand import Understanding
-from ..textproc.text import content_terms, fold, is_near_duplicate, sentence_spans, shingles, tokenize
+from ..textproc.text import (
+    content_terms,
+    fold,
+    is_near_duplicate,
+    light_stem,
+    sentence_spans,
+    shingles,
+    tokenize,
+)
 from ..timeutil import long_date, parse_day
 from .citations import ABSTAIN, CitationBook
 
@@ -66,6 +75,17 @@ ANSWER_TYPE_BONUS = 0.25
 NOVELTY_WEIGHT = 1.0
 REPEAT_PENALTY = 0.15
 CLOSEST_CONFIDENCE = 0.3
+#: A question of one informative term that no passage has as its subject is offered as the closest passages only
+#: when at most this many documents mention the term; mentions scattered over more documents are refused.
+MAX_MENTION_DOCUMENTS = 2
+#: A statement that covers this share of the question covers all of it.
+FULL_COVERAGE = 0.999
+#: Least information, in units of one rare word (a word no passage contains), that a statement must share with
+#: the question to answer it directly when no phrase, heading or title ties it to the question.
+MIN_SHARED_INFORMATION = 1.0
+#: Ceiling of the confidence (below "high") of a direct answer whose best sentence shares a single term with the
+#: question and stands in no document that is about the subject.
+MAX_THIN_CONFIDENCE = 0.7
 CLOSEST_STRATEGY = "closest_passages"
 #: A list item of up to this many words is one statement, even when it holds several short sentences.
 MAX_ITEM_WORDS = 45
@@ -86,6 +106,26 @@ _LIST_ITEM = re.compile(r"\s*(?:[-*•]|\d{1,2}[.)])\s+\S")
 #: and the project's name asks for the lead and the sponsor; anything else asks about a part of the project.
 _ROLE_TERMS = frozenset("""lead led manag run ran head responsibl sponsor owner own charg project contact person
                            team rollout implementation programm initiativ effort work accountabl overse""".split())
+#: A document named in a question: a determiner, one to five words, and a word for a kind of document that ends
+#: the phrase ("the payroll summary", "our Helvetia master supply agreement says"). "The salary review budget"
+#: names no document: the kind word is followed by the noun the question is about.
+_DOCUMENT_KINDS = (r"summary|summaries|workbook|spreadsheet|sheet|report|agreement|contract|memo|memorandum|deck|"
+                   r"presentation|slides|policy|guide|guideline|handbook|manual|procedure|charter|checklist|"
+                   r"register|record|records|log|minutes|transcript|brief|briefing|note|notes|quotation|document|"
+                   r"file|paper|business case")
+_NAMED_DOCUMENT = re.compile(
+    r"\b(?:the|our|this|that|its|their)\s+((?:[\w&'/.-]+\s+){1,5}?)(" + _DOCUMENT_KINDS + r")\b"
+    r"(?=\s*(?:[?.!,;:]|$|(?:says?|said|states?|stated|shows?|showed|lists?|mentions?|contains?|includes?|covers?|"
+    r"recommends?|concludes?|proposes?|describes?|explains?|about|on|for|of|from|in|regarding|is|was|are|were|"
+    r"do|does|did|has|have|had|and|or)\b))")
+#: Kinds that say nothing a title would repeat, and kinds that are a type of document and not a title word.
+_GENERIC_KINDS = frozenset({"document", "file", "paper", "note", "notes", "record", "records"})
+_KIND_TYPES = {"workbook": "spreadsheet", "spreadsheet": "spreadsheet", "sheet": "spreadsheet",
+               "deck": "presentation", "presentation": "presentation", "slides": "presentation",
+               "minutes": "meeting_transcript", "transcript": "meeting_transcript"}
+#: Words that can stand inside such a phrase without being part of the name.
+_NAME_FILLERS = frozenset(light_stem(w) for w in """latest newest current previous last recent new old first
+    final draft full whole entire own same company novatech internal official signed approved main""".split())
 _CAUSAL_CUE = re.compile(r"\b(?:because|cause[sd]?|due to|reason|meant that|led to|so that|as a result|"
                          r"result(?:s|ed)? (?:in|from)|until)\b", re.IGNORECASE)
 _QUANTITY = (r"amount|percentage|share|budget|price|cost|rate|limit|date|deadline|number|size|forecast|level|"
@@ -190,6 +230,8 @@ class Composer:
         self.weak = ""
         self.evidence: dict[str, Any] = {}
         self._name_lists: tuple[list[str], list[str]] | None = None
+        self._heads: list[tuple[set[str], str, str]] | None = None
+        self._named: tuple[set[str] | None] | None = None
 
     # ------------------------------------------------------------------ evidence helpers
     def sentences(self, document_id: str) -> list[tuple[int, int, frozenset[str]]]:
@@ -349,6 +391,83 @@ class Composer:
             out.append(term)
         return out
 
+    def topic_terms(self) -> dict[str, float]:
+        """The question's terms that say what it is about: all of them but those of a generic time phrase."""
+        time = lexicon.time_terms(self.u.question)
+        time = time | {self.r.canonical.get(term, term) for term in time}
+        return {term: weight for term, weight in self.r.query_terms.items() if term not in time}
+
+    def titled_documents(self, terms: set[str], kinds: set[str] | None = None,
+                         types: set[str] | None = None) -> set[str]:
+        """Documents in the caller's own index with a title, or a title and heading, that contain every one of
+        ``terms`` in one of its forms: the documents that are *about* those terms, not the ones that mention them.
+
+        With ``kinds`` (the stems of "agreement", "business case") the title and heading must also say what kind
+        of document it is, unless the document's type is one of ``types``."""
+        index = self.r.index
+        if self._heads is None:
+            heads: dict[tuple[str, str], tuple[set[str], str, str]] = {}
+            for chunk in index.chunks:
+                document = index.docs[chunk["document_id"]]
+                key = (document["id"], chunk.get("section") or "")
+                if key not in heads:
+                    heads[key] = (content_terms(document["title"]) | content_terms(key[1]), document["id"],
+                                  document.get("doc_type") or "")
+            self._heads = list(heads.values())
+
+        def forms(term: str) -> frozenset[str]:
+            known = self.r.variants.get(term) or lexicon.variants(term, lambda stem: stem in index.df)
+            return frozenset(known) | index.derived(term) | {term}
+
+        wanted = [forms(term) for term in terms]
+        kind_forms = [forms(term) for term in kinds or ()]
+        found: set[str] = set()
+        for words, document_id, doc_type in self._heads:
+            if not wanted or any(form.isdisjoint(words) for form in wanted):
+                continue
+            if not kind_forms or doc_type in (types or ()) or all(not form.isdisjoint(words) for form in kind_forms):
+                found.add(document_id)
+        return found
+
+    def named_documents(self) -> set[str] | None:
+        """Documents the question names, among those the caller may open.
+
+        ``None`` when the question names no document. Otherwise the ids of the documents in the caller's own
+        index whose title, or title and one heading, contain every word of the name and say what kind of document
+        it is ("the payroll summary": a title with "payroll" and "summary"). The set is empty when there is
+        none; whether a document of that name exists outside the caller's index plays no part, so the result
+        cannot reveal one."""
+        if self._named is None:
+            found: set[str] | None = None
+            for match in _NAMED_DOCUMENT.finditer(fold(self.u.question)):
+                name = {term for term in content_terms(match.group(1))
+                        if term not in _NAME_FILLERS and term not in lexicon.TIME_WORDS and not term.isdigit()}
+                if not name:
+                    continue  # "the policy on pets", "our latest report": a kind of document, not a name
+                kind = match.group(2)
+                kinds = set() if kind in _GENERIC_KINDS else content_terms(kind)
+                types = set(self.u.doc_types) | ({_KIND_TYPES[kind]} if kind in _KIND_TYPES else set())
+                found = (found or set()) | self.titled_documents(name, kinds, types)
+            self._named = (found,)
+        return self._named[0]
+
+    def thin_subject(self) -> bool:
+        """Whether the question gives a document-centred answer nothing to stand on: it names a document the
+        caller can open none of, or a single informative term is left of it and no document is about that term.
+        Mentions of one word, however many, do not make a document the answer."""
+        named = self.named_documents()
+        if named is not None:
+            return not named
+        topic = set(self.topic_terms())
+        return len(topic) < 2 and not 0 < len(self.titled_documents(topic)) <= MAX_MENTION_DOCUMENTS
+
+    def mention_documents(self, term: str) -> set[str]:
+        """The documents in the caller's index that contain ``term`` in any of its forms."""
+        index = self.r.index
+        forms = self.r.variants.get(term, frozenset({term}))
+        return {index.chunks[position]["document_id"] for position, terms in enumerate(index.term_sets)
+                if not forms.isdisjoint(terms)}
+
     def conflict_note(self, draft: Draft) -> None:
         """When documents the caller may open are known to disagree on a value the answer states, say so.
 
@@ -395,19 +514,33 @@ class Composer:
                         if not (p.superseded and p.doc["superseded_by"] in self.records.documents)]
         if not passages or not r.query_terms:
             return None
+        # A question that names a document ("the payroll summary", "the Helvetia agreement") is about that
+        # document: it is answered from the documents the caller may open whose title or heading carries the
+        # name. With no such document it is not answered directly, whatever other documents happen to mention.
+        named = self.named_documents() if document_ids is None else None
+        if named:
+            passages = [p for p in passages if p.doc["id"] in named] or passages
+            if passages[0].doc["id"] not in named:
+                named = set()  # the document was not retrieved for this question: no direct answer from others
         top = passages[0].score or 1.0
         kind = self.answer_type()
-        sequence = [t for t in tokenize(self.u.question) if t in r.query_terms]
-        pairs = {(a, b) for a, b in zip(sequence, sequence[1:], strict=False) if a != b}
-        n_terms = len(r.query_terms)
+        pairs = question_pairs(self.u.question, r.query_terms)
+        # The terms that say what the question is about. Words of time ("next year", "this quarter") are
+        # matched and ranked like any other, but they do not make a statement cover the question: every
+        # document has a "year" in it.
+        topic = self.topic_terms()
+        n_terms = len(topic)
         candidates: list[tuple[float, float, int, int, int, Any, frozenset[str]]] = []
         best_anchored = 0.0  # best single sentence: its own terms, its heading, and half credit for the title
+        best_info = 0.0      # information that sentence shares with the question, in "rare words" (see unit)
         best_window = 0.0    # best run of three sentences, read with its heading and title
         best_window_doc = ""
         best_mass = 0.0      # most information of the question found together in one such run (see below)
         best_mass_doc = ""
         best_about = 0.0     # largest share of the question that a passage's title and heading say it is about
         best_about_doc = ""
+        about_docs: set[str] = set()  # documents with a passage whose title or heading is about the question
+        support: dict[tuple[str, int], int] = {}  # per sentence: question terms in it, its heading and its title
         unit =r.index.idf_of(0) or 1.0  # the weight of a word that occurs in no passage: one "rare word"
         for rank, passage in enumerate(passages):
             chunk = passage.chunk
@@ -418,9 +551,12 @@ class Composer:
             context = r.present(section_terms | title_terms)
             # What a passage is about is in its title and heading. Terms of the question that stand there and
             # in the text below make the passage topical, even when the question says the rest in other words.
-            about = coverage_of(r.query_terms, context & r.present(frozenset().union(*term_sets)))
+            headed = context & r.present(frozenset().union(*term_sets))
+            about = coverage_of(r.query_terms, headed)
             if about > best_about:
                 best_about, best_about_doc = about, passage.doc["id"]
+            if topic and coverage_of(topic, headed & topic.keys()) >= MIN_ABOUT_COVERAGE:
+                about_docs.add(passage.doc["id"])
             for i, (start, end) in enumerate(spans):
                 sentence = chunk["text"][start:end].strip()
                 words = len(sentence.split())
@@ -440,20 +576,22 @@ class Composer:
                 titled = local_terms | context
                 window = own_terms | (r.present(term_sets[i - 1]) if i else frozenset()) \
                     | (r.present(term_sets[i + 1]) if i + 1 < len(spans) else frozenset())
-                if own_terms and len(window | context) >= min(2, n_terms):
+                if own_terms and len((window | context) & topic.keys()) >= min(2, n_terms):
                     together = coverage_of(r.query_terms, window | context)
                     if together > best_window:
                         best_window, best_window_doc = together, passage.doc["id"]
-                    if len(window | context) >= MIN_TOGETHER_TERMS:
-                        mass = sum(r.query_terms[t] for t in window | context) / unit
+                    if len((window | context) & topic.keys()) >= MIN_TOGETHER_TERMS:
+                        mass = sum(topic[t] for t in (window | context) & topic.keys()) / unit
                         if mass > best_mass:
                             best_mass, best_mass_doc = mass, passage.doc["id"]
                 if local <= 0:
                     continue
                 cover = own + 0.5 * (coverage_of(r.query_terms, window | titled) - own)
-                if len(titled) >= min(2, n_terms):
-                    best_anchored = max(best_anchored,
-                                        local + 0.5 * (coverage_of(r.query_terms, titled) - local))
+                if len(titled & topic.keys()) >= max(1, min(2, n_terms)):
+                    anchored = local + 0.5 * (coverage_of(r.query_terms, titled) - local)
+                    if anchored > best_anchored:
+                        best_anchored = anchored
+                        best_info = sum(topic[t] for t in titled & topic.keys()) / unit
                 fits = bool(kind) and self.has_answer_type(kind, sentence)
                 if cover < MIN_SENTENCE_COVERAGE and not (fits and own > 0):
                     continue
@@ -467,6 +605,7 @@ class Composer:
                     score += 0.2  # the sentence opens with a phrase of the question: it is about that subject
                 candidates.append((score, cover, rank, chunk["char_start"] + start, chunk["char_start"] + end,
                                    passage, own_terms))
+                support[(passage.doc["id"], chunk["char_start"] + start)] = len(titled & topic.keys())
         if not candidates:
             return None
         self.evidence = {"best_sentence_coverage": round(best_anchored, 3), "phrase_matches": r.phrase_hits,
@@ -474,14 +613,48 @@ class Composer:
                          "terms_together": round(best_mass, 2), "heading_coverage": round(best_about, 3),
                          "answer_type": kind}
         tier = "direct"
+        scope: set[str] = set()
         if document_ids is None:
             # Direct when one statement clearly covers the question, or covers a fair share of it and a phrase
             # of the question ("cloud migration", "salary review") occurs in the evidence. Words that are merely
             # scattered over a passage are not an answer; terms that stand together in one place, without a
             # sentence that states the answer, are offered as the closest passages.
-            phrase_ok = bool(r.phrase_hits) or n_terms < 2
-            if best_anchored >= STRONG_SENTENCE_COVERAGE or (best_anchored >= MIN_ANSWER_COVERAGE and phrase_ok):
+            #
+            # Two cases are never direct, because no statement can be said to cover the question:
+            # the question names a document and the caller can open none with that name; or one informative
+            # term is all that is left of the question ("what is in the payroll summary" is the word "payroll")
+            # and no passage has it as its subject, in its title or heading.
+            # In the second case one or two such documents make the term a subject; a word that heads many
+            # ("budget") does not say which is meant.
+            #
+            # Whatever share it covers, the statement must have something specific in common with the
+            # question: a phrase of it, a heading or title about it, at least one rare word's worth of
+            # information, or all of a question of three or more terms. Two common words in a sentence on
+            # another subject ("salary" and "budget" in a business case) are not a statement about "the
+            # salary review budget".
+            single = n_terms < 2
+            subject = bool(named) or 0 < len(about_docs) <= MAX_MENTION_DOCUMENTS
+            may_be_direct = (named is None or bool(named)) and (subject or not single)
+            phrase_ok = bool(r.phrase_hits)
+            specific = (phrase_ok or bool(named) or bool(about_docs) or best_info >= MIN_SHARED_INFORMATION
+                        or (best_anchored >= FULL_COVERAGE and n_terms >= MIN_TOGETHER_TERMS))
+            covered = (best_anchored >= STRONG_SENTENCE_COVERAGE and specific) \
+                or (best_anchored >= MIN_ANSWER_COVERAGE and phrase_ok)
+            if may_be_direct and covered:
                 tier = "direct"
+                if single and not named:
+                    scope = about_docs  # one word: quote the documents that are about it, not every mention
+            elif single and about_docs and named is None:
+                tier, best_window_doc = "closest", best_about_doc  # the subject of several documents
+            elif single:
+                # One word that is nobody's subject. Mentions in one or two documents are offered as the
+                # closest passages; a word that many documents mention in passing is not evidence of anything.
+                mentions = self.mention_documents(next(iter(topic))) if topic else set()
+                if not 0 < len(mentions) <= MAX_MENTION_DOCUMENTS:
+                    self.weak = (f"The question comes down to one term, which {len(mentions)} documents mention "
+                                 "and none has as its subject.")
+                    return None
+                tier = "closest"
             elif min(best_window, r.coverage) >= MIN_CLOSEST_COVERAGE - (DENSE_RELIEF if r.dense_agrees else 0.0):
                 tier = "closest"
             elif best_mass >= MIN_TOGETHER_MASS:
@@ -497,6 +670,8 @@ class Composer:
                              f"its informative terms and the best passage {r.coverage:.0%}.")
                 return None
         self.evidence["tier"] = CLOSEST_STRATEGY if tier == "closest" else tier
+        if scope:
+            candidates = [c for c in candidates if c[5].doc["id"] in scope] or candidates
         candidates.sort(key=lambda c: (-c[0], c[2], c[3]))
         best_score, best_cover = candidates[0][0], candidates[0][1]
         first = candidates[0]
@@ -534,6 +709,9 @@ class Composer:
             if any(is_near_duplicate(grams, other) for other in seen):
                 continue
             seen.append(grams)
+            if tier == "direct" and picked and passage.doc["id"] != picked[0][5].doc["id"] \
+                    and support.get((passage.doc["id"], candidate[3]), 0) < min(2, n_terms):
+                continue  # a sentence of another document that shares one word with the question adds nothing
             covered |= candidate[6]
             picked.append(candidate)
         statements = []
@@ -561,6 +739,11 @@ class Composer:
         confidence = min(0.85, 0.3 + 0.55 * min(1.0, best_cover))
         if superseded:
             confidence -= 0.1
+        # High confidence needs more than one word in common: two or more of the question's terms in the best
+        # sentence with its heading and title, or a document that is about the subject or carries the name asked.
+        lead = picked[0]
+        if support.get((lead[5].doc["id"], lead[3]), 0) < 2 and not named and lead[5].doc["id"] not in about_docs:
+            confidence = min(confidence, MAX_THIN_CONFIDENCE)
         return Draft(strategy="extractive", statements=statements, confidence=confidence,
                      basis=f"Quoted from the {len(statements)} best-matching sentence"
                            f"{'s' if len(statements) != 1 else ''}; the best sentence and its context cover "
@@ -656,8 +839,12 @@ class Composer:
 
         # The owner of a document answers "who owns / wrote / maintains X", not "which step is X responsible for".
         if re.search(r"\bown(?:s|er|ed)?\b|\bauthor\b|\bwrote\b|\bwritten\b|responsible for\b|maintains?\b", q) \
-                and self.answer_type() == "person" and self.r.passages and self.r.coverage >= MIN_COVERAGE:
-            doc = self.r.passages[0].doc
+                and self.answer_type() == "person" and self.r.passages and self.r.coverage >= MIN_COVERAGE \
+                and not self.thin_subject():
+            named = self.named_documents()
+            doc = next((p.doc for p in self.r.passages if not named or p.doc["id"] in named), None)
+            if doc is None:
+                return None
             if doc.get("owner_id") in records.employees:
                 claim = f"{self.person_label(doc['owner_id'])} is the owner of **{doc['title']}**"
                 evidence = self.relation_evidence(f"employee:{doc['owner_id']}", ("AUTHORED",),
@@ -1204,9 +1391,11 @@ class Composer:
                 if line:
                     statements.append(line)
         else:
-            if self.r.coverage < MIN_COVERAGE:
+            if self.r.coverage < MIN_COVERAGE or self.thin_subject():
                 return None
-            ranked = sorted(self.r.document_scores.items(), key=lambda kv: -kv[1])
+            named = self.named_documents()
+            ranked = sorted(((d, s) for d, s in self.r.document_scores.items() if not named or d in named),
+                            key=lambda kv: -kv[1])
             best = ranked[0][1] if ranked else 0.0
             for document_id, score in ranked[:5]:
                 doc = records.documents.get(document_id)
@@ -1240,6 +1429,11 @@ class Composer:
             pool = typed
         elif r.coverage < MIN_COVERAGE:
             return None
+        named = self.named_documents()
+        if self.thin_subject() or (named and not named & set(pool)):
+            return None  # no document the caller may open carries the name that was asked for
+        if named and not u.doc_types:
+            pool = {doc_id: score for doc_id, score in pool.items() if doc_id in named}
         if not pool:
             return None
         best = max(pool.values())

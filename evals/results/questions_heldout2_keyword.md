@@ -71,7 +71,7 @@ Questions that must not be answered:
 | h2-45 | Tom Becker | who | abstain | refused | abstain | ok |  |
 | h2-46 | Tom Becker | generic | abstain | refused | abstain | ok |  |
 | h2-47 | Tom Becker | generic | abstain | refused | abstain | ok |  |
-| h2-48 | Tom Becker | generic | extractive | direct | any | ok |  |
+| h2-48 | Tom Becker | generic | abstain | refused | any | ok |  |
 | h2-49 | Tom Becker | generic | abstain | refused | any | ok |  |
 | h2-50 | Tom Becker | generic | extractive | direct | any | ok |  |
-| h2-51 | Tom Becker | generic | extractive | direct | any | ok |  |
+| h2-51 | Tom Becker | generic | closest_passages | closest_passages | any | ok |  |

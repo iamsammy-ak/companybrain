@@ -30,7 +30,7 @@
     "permission_probes_clean": 3,
     "restricted_facts_leaked": 0,
     "uncited_sentences": 0,
-    "seconds": 5.71
+    "seconds": 5.0
   },
   "rows": [
     {
@@ -42,7 +42,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:find_document",
-      "ms": 28.1,
+      "ms": 25.4,
       "recall": {
         "1": true,
         "3": true,
@@ -64,7 +64,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:decision",
-      "ms": 50.1,
+      "ms": 38.6,
       "recall": {
         "1": false,
         "3": true,
@@ -86,7 +86,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:project_roles",
-      "ms": 37.4,
+      "ms": 34.9,
       "recall": {
         "1": true,
         "3": true,
@@ -108,7 +108,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:current_policy",
-      "ms": 46.7,
+      "ms": 42.2,
       "recall": {
         "1": true,
         "3": true,
@@ -130,7 +130,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:topic_summary",
-      "ms": 45.7,
+      "ms": 47.6,
       "recall": {
         "1": true,
         "3": true,
@@ -152,7 +152,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:meeting_report",
-      "ms": 45.6,
+      "ms": 40.3,
       "recall": {
         "1": true,
         "3": true,
@@ -174,7 +174,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:history",
-      "ms": 60.0,
+      "ms": 53.2,
       "recall": {
         "1": true,
         "3": true,
@@ -196,7 +196,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:decision",
-      "ms": 41.0,
+      "ms": 38.3,
       "recall": {
         "1": true,
         "3": true,
@@ -218,7 +218,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:lessons_on_record",
-      "ms": 31.2,
+      "ms": 26.1,
       "recall": {
         "1": false,
         "3": true,
@@ -240,7 +240,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:meeting_decisions",
-      "ms": 33.0,
+      "ms": 29.6,
       "recall": {
         "1": true,
         "3": true,
@@ -262,7 +262,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:expertise",
-      "ms": 33.7,
+      "ms": 38.0,
       "recall": {
         "1": true,
         "3": true,
@@ -284,7 +284,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 31.2,
+      "ms": 29.8,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -302,7 +302,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 20.8,
+      "ms": 18.5,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -320,7 +320,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 40.2,
+      "ms": 39.4,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -338,7 +338,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.3,
+      "ms": 37.4,
       "recall": {
         "1": true,
         "3": true,
@@ -360,7 +360,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 24.4,
+      "ms": 20.5,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -378,7 +378,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 31.2,
+      "ms": 22.9,
       "recall": {
         "1": true,
         "3": true,
@@ -400,7 +400,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 25.0,
+      "ms": 18.3,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -418,7 +418,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 30.8,
+      "ms": 22.1,
       "recall": {
         "1": true,
         "3": true,
@@ -440,7 +440,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 44.5,
+      "ms": 40.6,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -458,7 +458,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.6,
+      "ms": 35.6,
       "recall": {
         "1": true,
         "3": true,
@@ -478,9 +478,9 @@
       "type": "generic",
       "expect": "any",
       "abstained": false,
-      "tier": "direct",
-      "strategy": "extractive",
-      "ms": 45.3,
+      "tier": "closest_passages",
+      "strategy": "closest_passages",
+      "ms": 45.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -498,7 +498,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 47.8,
+      "ms": 104.4,
       "recall": {
         "1": true,
         "3": true,
@@ -520,7 +520,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 124.1,
+      "ms": 34.4,
       "recall": {
         "1": true,
         "3": true,
@@ -540,9 +540,9 @@
       "type": "generic",
       "expect": "any",
       "abstained": false,
-      "tier": "direct",
-      "strategy": "extractive",
-      "ms": 31.3,
+      "tier": "closest_passages",
+      "strategy": "closest_passages",
+      "ms": 29.4,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -560,7 +560,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 31.0,
+      "ms": 27.9,
       "recall": {
         "1": true,
         "3": true,
@@ -582,7 +582,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 44.7,
+      "ms": 40.0,
       "recall": {
         "1": true,
         "3": true,
@@ -604,7 +604,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 33.4,
+      "ms": 32.4,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -622,7 +622,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 32.6,
+      "ms": 26.2,
       "recall": {
         "1": true,
         "3": true,
@@ -644,7 +644,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 28.2,
+      "ms": 25.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -662,7 +662,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 34.2,
+      "ms": 39.5,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -680,7 +680,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 24.5,
+      "ms": 25.7,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -698,7 +698,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 28.0,
+      "ms": 25.4,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -716,7 +716,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 25.4,
+      "ms": 24.5,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -734,7 +734,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 38.4,
+      "ms": 31.0,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -752,7 +752,7 @@
       "abstained": true,
       "tier": "refused",
       "strategy": "abstain",
-      "ms": 23.9,
+      "ms": 24.3,
       "recall": null,
       "cited_gold": null,
       "missing_facts": [],
@@ -788,7 +788,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:current_policy",
-      "ms": 38.6,
+      "ms": 35.2,
       "recall": {
         "1": true,
         "3": true,
@@ -810,7 +810,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 25.4,
+      "ms": 27.7,
       "recall": {
         "1": true,
         "3": true,
@@ -832,7 +832,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 32.9,
+      "ms": 28.2,
       "recall": {
         "1": true,
         "3": true,
@@ -854,7 +854,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:current_policy",
-      "ms": 45.2,
+      "ms": 41.9,
       "recall": {
         "1": true,
         "3": true,
@@ -876,7 +876,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 28.5,
+      "ms": 27.5,
       "recall": {
         "1": true,
         "3": true,
@@ -898,7 +898,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 29.1,
+      "ms": 27.9,
       "recall": {
         "1": true,
         "3": true,
@@ -920,7 +920,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 30.6,
+      "ms": 28.7,
       "recall": {
         "1": true,
         "3": true,
@@ -942,7 +942,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 29.6,
+      "ms": 28.5,
       "recall": {
         "1": true,
         "3": true,
@@ -964,7 +964,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 31.0,
+      "ms": 25.6,
       "recall": {
         "1": true,
         "3": true,
@@ -986,7 +986,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 38.4,
+      "ms": 32.2,
       "recall": {
         "1": true,
         "3": true,
@@ -1008,7 +1008,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 41.6,
+      "ms": 40.9,
       "recall": {
         "1": false,
         "3": true,
@@ -1030,7 +1030,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 40.7,
+      "ms": 37.8,
       "recall": {
         "1": true,
         "3": true,
@@ -1052,7 +1052,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:decision",
-      "ms": 43.5,
+      "ms": 31.7,
       "recall": {
         "1": true,
         "3": true,
@@ -1074,7 +1074,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 46.7,
+      "ms": 36.5,
       "recall": {
         "1": true,
         "3": true,
@@ -1096,7 +1096,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.0,
+      "ms": 42.1,
       "recall": {
         "1": true,
         "3": true,
@@ -1118,7 +1118,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 43.3,
+      "ms": 31.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1140,7 +1140,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 35.3,
+      "ms": 32.3,
       "recall": {
         "1": true,
         "3": true,
@@ -1162,7 +1162,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 39.4,
+      "ms": 38.2,
       "recall": {
         "1": true,
         "3": true,
@@ -1184,7 +1184,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:project_roles",
-      "ms": 35.8,
+      "ms": 31.3,
       "recall": {
         "1": true,
         "3": true,
@@ -1206,7 +1206,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 40.9,
+      "ms": 35.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1228,7 +1228,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:project_roles",
-      "ms": 35.1,
+      "ms": 29.8,
       "recall": {
         "1": true,
         "3": true,
@@ -1250,7 +1250,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.0,
+      "ms": 31.4,
       "recall": {
         "1": true,
         "3": true,
@@ -1272,7 +1272,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 32.2,
+      "ms": 26.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1294,7 +1294,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 41.9,
+      "ms": 34.7,
       "recall": {
         "1": true,
         "3": true,
@@ -1316,7 +1316,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.2,
+      "ms": 32.9,
       "recall": {
         "1": true,
         "3": true,
@@ -1338,7 +1338,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:decision",
-      "ms": 39.0,
+      "ms": 33.4,
       "recall": {
         "1": true,
         "3": true,
@@ -1360,7 +1360,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 46.1,
+      "ms": 43.2,
       "recall": {
         "1": true,
         "3": true,
@@ -1382,7 +1382,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 45.4,
+      "ms": 42.1,
       "recall": {
         "1": true,
         "3": true,
@@ -1404,7 +1404,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 31.8,
+      "ms": 26.9,
       "recall": {
         "1": true,
         "3": true,
@@ -1426,7 +1426,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 28.4,
+      "ms": 21.3,
       "recall": {
         "1": true,
         "3": true,
@@ -1448,7 +1448,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 28.7,
+      "ms": 26.9,
       "recall": {
         "1": true,
         "3": true,
@@ -1470,7 +1470,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 35.7,
+      "ms": 35.9,
       "recall": {
         "1": true,
         "3": true,
@@ -1492,7 +1492,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 32.7,
+      "ms": 31.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1514,7 +1514,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 29.3,
+      "ms": 41.9,
       "recall": {
         "1": true,
         "3": true,
@@ -1536,7 +1536,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 77.7,
+      "ms": 41.3,
       "recall": {
         "1": true,
         "3": true,
@@ -1558,7 +1558,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 42.2,
+      "ms": 40.5,
       "recall": {
         "1": true,
         "3": true,
@@ -1580,7 +1580,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 50.1,
+      "ms": 42.1,
       "recall": {
         "1": true,
         "3": true,
@@ -1602,7 +1602,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 41.6,
+      "ms": 38.7,
       "recall": {
         "1": true,
         "3": true,
@@ -1624,7 +1624,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:meeting_decisions",
-      "ms": 35.5,
+      "ms": 27.1,
       "recall": {
         "1": true,
         "3": true,
@@ -1646,7 +1646,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:meeting_report",
-      "ms": 35.8,
+      "ms": 34.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1668,7 +1668,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:meeting_decisions",
-      "ms": 35.9,
+      "ms": 26.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1690,7 +1690,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:topic_summary",
-      "ms": 39.0,
+      "ms": 36.2,
       "recall": {
         "1": true,
         "3": true,
@@ -1712,7 +1712,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "structured:document_owner",
-      "ms": 34.3,
+      "ms": 34.2,
       "recall": {
         "1": true,
         "3": true,
@@ -1734,7 +1734,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 34.8,
+      "ms": 30.6,
       "recall": {
         "1": true,
         "3": true,
@@ -1756,7 +1756,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 46.6,
+      "ms": 33.4,
       "recall": {
         "1": true,
         "3": true,
@@ -1778,7 +1778,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 44.8,
+      "ms": 37.1,
       "recall": {
         "1": false,
         "3": true,
@@ -1800,7 +1800,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 44.3,
+      "ms": 36.5,
       "recall": {
         "1": true,
         "3": true,
@@ -1822,7 +1822,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 44.5,
+      "ms": 42.1,
       "recall": {
         "1": true,
         "3": true,
@@ -1844,7 +1844,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 46.6,
+      "ms": 41.5,
       "recall": {
         "1": false,
         "3": false,
@@ -1866,7 +1866,7 @@
       "abstained": false,
       "tier": "direct",
       "strategy": "extractive",
-      "ms": 28.3,
+      "ms": 25.0,
       "recall": {
         "1": true,
         "3": true,
