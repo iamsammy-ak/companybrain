@@ -22,7 +22,23 @@ fictional.
 
 ## Screenshots
 
-<!-- screenshots -->
+All screenshots are from the bundled demo company with no language model connected.
+
+| Ask, with every sentence cited | A citation opens the document at the cited passage |
+|---|---|
+| ![Ask CompanyBrain](assets/screenshots/ask.png) | ![Cited passage highlighted in the document](assets/screenshots/citation.png) |
+
+| Intelligence Home, as an Employee sees it | Knowledge graph |
+|---|---|
+| ![Intelligence Home](assets/screenshots/home.png) | ![Knowledge graph](assets/screenshots/graph.png) |
+
+| Meetings turned into reports | Insights |
+|---|---|
+| ![Decisions and meetings](assets/screenshots/meetings.png) | ![Insights](assets/screenshots/insights.png) |
+
+Data sources state plainly what is connected, simulated or not connected:
+
+![Data sources](assets/screenshots/sources.png)
 
 ## What is real and what is simulated
 
