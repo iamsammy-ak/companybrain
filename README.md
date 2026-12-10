@@ -57,13 +57,17 @@ companybrain serve
 Open http://127.0.0.1:8810. The first start builds the demo company (a few seconds). Data lives in
 `~/.companybrain`, or in the folder named by `COMPANYBRAIN_HOME`.
 
-The web app is built from `frontend/` into the Python package:
+The web app (React, TypeScript, Vite, Tailwind) lives in `frontend/`. Its production build is committed in
+`src/companybrain/web`, so `companybrain serve` needs no Node.js. To work on it:
 
 ```bash
 cd frontend
 npm ci
-npm run build        # writes to src/companybrain/web
-npm run dev          # development server on port 5183, proxying /api to 8810
+npm run dev          # development server on http://127.0.0.1:5184, proxying /api to 8810
+npm run typecheck
+npm test             # Vitest and Testing Library, with the API stubbed
+npm run build        # type-checks, then writes to src/companybrain/web
+npm run gen:api      # regenerates the API types from frontend/openapi.json
 ```
 
 Other commands:
@@ -116,20 +120,34 @@ The wording does not reveal whether the meeting exists.
 
 ## Feature tour
 
+The web app has twelve destinations in the sidebar, a company selector, a global search (Ctrl K), notifications
+and an account menu for switching between the demo users. It works from a 1440 pixel desktop down to a phone,
+where the sidebar becomes a drawer. Every number, label and answer on screen comes from the API; the engine and
+retrieval labels are the ones the backend reports.
+
 - **Intelligence Home.** Counters computed from records the viewer may see, recent decisions, what changed in the
-  last week and month, open insights, activity.
+  last week and month, open insights, activity. Simulated sources are counted separately from connected ones.
 - **Ask CompanyBrain.** Cited answers with a confidence statement, related people, projects and decisions, and a
   trace that shows how the question was understood, how many documents were searched for this user, which
-  passages were kept and why. Follow-up questions use the conversation.
+  passages were kept and why. Each citation is a numbered chip: pointing at it highlights its source, clicking it
+  opens the document at the highlighted passage. A reply that only quotes the closest passages is shown under
+  that name as related reading, not as the answer. Follow-up questions use the conversation.
+- **Knowledge Explorer.** One search over documents, people, projects, suppliers, customers, decisions, meetings
+  and memories, grouped by kind, with filters for project, person and date.
 - **Documents.** Upload several files at once and watch each of them move through the eleven stages. Document
-  page with summary, key facts, linked entities, versions, access, and the text with any citation highlighted.
-- **Meetings.** Upload or paste a transcript; get participants, topics, decisions, action items with owners and
-  deadlines, risks and follow-ups, each linked to the lines it came from. Extracted items can be corrected.
+  page with summary, key facts, linked entities, versions, access, the processing log, and the text with any
+  citation highlighted and a search inside the document.
+- **Decisions & Meetings.** Upload or paste a transcript; get participants, topics, decisions, action items with
+  owners and deadlines, risks and follow-ups, each linked to the lines it came from. Extracted items can be
+  corrected. A decision timeline and a list of action items sit beside the meeting reports.
 - **Knowledge graph.** People, departments, projects, suppliers, customers, documents, meetings, contracts,
-  decisions and processes, with the sentence behind every extracted relationship.
+  decisions and processes, with the sentence behind every extracted relationship. Filter by entity type, search
+  for a record, select it to read its relationships and their excerpts, or focus on its neighbourhood up to three
+  steps out. Each type has its own colour and its own shape.
 - **Company Memory.** Decisions, lessons learned and history as records with sources and an edit history.
-- **People and expertise.** Who has worked on what, from documented evidence only: project roles, authorship,
+- **People & Teams.** Who has worked on what, from documented evidence only: project roles, authorship,
   meetings attended. No personal characteristics are inferred.
+- **Projects.** Status, health, team, linked documents, meetings and decisions of each project.
 - **Insights.** Conflicting terms between documents, stale projects, documents that cite a superseded version, the
   same issue raised separately by several departments, decisions without an owner, contracts about to expire,
   overdue action items.
@@ -283,6 +301,11 @@ they are verbatim quotes.
 - People and organisations that are not in the directory are listed as unlinked mentions and do not become graph
   nodes.
 - Sixteen of the eighteen connectors are simulators. Sync is on demand only.
+- In the web app, the graph is drawn on a canvas: it can be searched, filtered and read through the detail panel
+  with a keyboard, but individual nodes cannot be stepped through with the arrow keys. Ten entity types are more
+  than a colour palette can keep apart for every form of colour blindness, which is why each type also has its
+  own shape and the larger nodes carry their names. The document viewer shows the extracted text; a PDF original
+  can also be opened in the page, other formats are offered as a download.
 - One process, one worker thread, SQLite: this is a single-machine design. The production path is in the
   architecture document.
 - Answers kept in a person's conversation history are not rewritten if that person later loses access to a
